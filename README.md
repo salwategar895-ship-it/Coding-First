@@ -17,15 +17,26 @@ Website resmi **Coding First Purwokerto**, lembaga pendidikan teknologi, bahasa,
 
 ---
 
-## 🎨 Palet Warna: The Dynamic Tech Palette
+## 🎨 Palet Desain & Tipografi Resmi (Modern EdTech Visual System)
+
+### Palet Warna: Bright & Trustworthy EdTech Palette
 
 | Kategori Warna | Kode Hex | Karakter & Psikologi | Implementasi Elemen pada Website |
 | :--- | :--- | :--- | :--- |
-| **Primary Blue** | `#0056FF` / `#1B63FF` | Teknologi, kecerdasan, logika, fokus & profesionalisme. | Header navbar, logo mark, tombol navigasi aktif, border kurikulum pilihan, tombol daftar kursus. |
-| **Vibrant Orange & Amber** | `#FF6B00` & `#F59E0B` | Menstimulasi imajinasi, kreativitas, keceriaan anak, dan antusiasme gamifikasi (XP). | Tombol utama *"Coba Free Trial Gratis"*, badge *"Paling Diminati"*, badge level, aksen dot. |
-| **Success & WhatsApp Green** | `#10B981` & `#25D366` | Pertumbuhan, kemudahan akses orang tua, dan keamanan. | Tombol WhatsApp admin di header & floating button, tombol submit pendaftaran, checklist keunggulan. |
-| **Background & Surface** | `#FFFFFF`, `#F8FAFC`, `#F3F4F6` | Bersih, rapi, dan nyaman untuk mata anak-anak saat membaca materi. | Latar belakang section bergantian, card penampung kursus & harga, container form. |
-| **Text & Heading** | `#111827` & `#1F2937` | Kontras tinggi dan keterbacaan (*readability*) maksimal bagi anak dan orang tua. | Judul utama H1-H4, deskripsi program, dan label input formulir. |
+| **Primary Blue** | `#0876C9` | Edukasi modern, kepercayaan, kredibilitas, dan profesionalisme. | Header navbar, tombol utama (Primary Buttons), tautan aktif, highlight brand. |
+| **Bright Blue** | `#00A6ED` | Sentuhan teknologi segar, aksen interaktif, dan kecerdasan digital. | Ilustrasi, aksen dekoratif, dot indikator, elemen UI aktif. |
+| **Deep Navy** | `#102D59` | Kedalaman wawasan, fondasi kurikulum, dan otoritas akademis terpercaya. | Heading utama (H1–H4), footer resmi, kartu visi & outcome. |
+| **Accent Yellow** | `#FFCA42` | Ceria, ramah anak, optimisme, dan daya cipta masa depan. | Tombol Free Trial energi, badge "Paling Diminati", aksen brand Coding First. |
+| **Pure White** | `#FFFFFF` | Kebersihan visual, ruang bernafas, dan kemurnian desain. | Latar belakang dominan, kartu materi & program, form container. |
+| **Light Blue Background** | `#F0F8FF` | Kesegaran ramah anak, ketenangan visual saat belajar. | Latar belakang hero, banner harga kursus, strip garansi belajar. |
+| **Soft Gray Background** | `#F7F9FC` | Kontras netral dan elegan untuk alternasi section. | Latar belakang section Visi Misi, Pendekatan, Keunggulan, dan Trial. |
+| **Main Text** | `#1E293B` | Keterbacaan teks maksimal dan kenyamanan mata orang tua & anak. | Teks paragraf utama, label input, deskripsi detail. |
+| **Secondary Text** | `#64748B` | Hierarki hierarkis pendukung yang lembut dan harmonis. | Teks penjelasan, meta info sesi, durasi dan keterangan. |
+
+### Sistem Tipografi
+
+* **Primary Heading Font:** `Poppins` (Bold 700 / SemiBold 600) – Modern, ramah, dan dominan secara visual.
+* **Body & Interface Font:** `Inter` (Regular 400 / Medium 500 / SemiBold 600) – Sangat terbaca di semua resolusi layar perangkat.
 
 ---
 
@@ -81,14 +92,38 @@ Website resmi **Coding First Purwokerto**, lembaga pendidikan teknologi, bahasa,
 
 ---
 
+## 🐘 Maskot Resmi: Fico The Tech Elephant
+
+Karakter gajah 3D yang mengenakan *hoodie* bertuliskan simbol kode `</>`, *headphones* `</>`, kacamata goggle, dan sepatu *sneakers* adalah **maskot resmi Coding First** bernama **Fico**. Fico bertindak sebagai duta merek (*brand ambassador*) yang ramah, memicu rasa ingin tahu, semangat eksplorasi, dan mencairkan rasa canggung anak saat belajar teknologi.
+
+| Pose Maskot | Berkas Aset | Posisi Penempatan Utama | Peran & Kesan Psikologis |
+| :--- | :--- | :--- | :--- |
+| **Excited / Waving / Open-Arm** | `assets/images/mascot/fico-excited-waving.jpg` | **Hero Section Visual** & **Footer Accent** | Menyambut anak dan orang tua dengan antusiasme ceria (*welcoming brand ambassador*). |
+| **Laptop / Coding** | `assets/images/mascot/fico-laptop-coding.jpg` | **Kelas Coding (Featured)** & **Pendekatan Belajar** | Simbol fokus, daya cipta mandiri (*Learning by Doing*), dan rekomendasi program favorit. |
+| **Shy / Cute** | `assets/images/mascot/fico-shy-cute.jpg` | **Panel Formulir Free Trial** | Menghilangkan rasa takut/ragu bagi pemula (*emotional reassurance*). |
+| **Sad / Pensive** | `assets/images/mascot/fico-sad.jpg` | **Validasi Interaktif Formulir** | Pengingat ramah dan humanis saat data formulir belum lengkap terisi. |
+| **Crying / Tears** | `assets/images/mascot/fico-crying.jpg` | **Aset Cadangan UI State** | Aset ekspresi empati untuk *error handling* atau *empty state*. |
+
+---
+
 ## 📁 Struktur Berkas
 
 ```
 Coding-First/
-├── index.html        # Struktur semantik HTML5, meta tags SEO, dan 8 bagian resmi
-├── style.css         # The Dynamic Tech Palette, CSS variables, layout grid/flex, responsif
-├── script.js         # Navigasi mobile, scrollspy, category filter, WhatsApp API form builder
-└── README.md         # Dokumentasi resmi data & pricing Coding First Purwokerto
+├── assets/
+│   └── images/
+│       ├── logo-coding-first.png              # Logo resmi (Ikon gajah & teks Coding First)
+│       ├── tagline-your-future-education.png  # Tagline & slogan visual resmi
+│       └── mascot/
+│           ├── fico-excited-waving.jpg        # Fico ceria menyambut (Hero & Footer)
+│           ├── fico-laptop-coding.jpg         # Fico ngoding dengan laptop (Program & Workflow)
+│           ├── fico-shy-cute.jpg              # Fico pemalu/ramah (Free Trial Reassurance)
+│           ├── fico-sad.jpg                   # Fico sedih (Form Validation State)
+│           └── fico-crying.jpg                # Fico menangis (Aset cadangan UI)
+├── index.html                                 # Struktur semantik HTML5, meta tags SEO, dan 8 bagian resmi
+├── style.css                                  # Bright & Trustworthy EdTech Palette, responsive mascot layout
+├── script.js                                  # Navigasi mobile, scrollspy, category filter, WhatsApp API form & Fico validation
+└── README.md                                  # Dokumentasi resmi data, pricing & maskot Coding First Purwokerto
 ```
 
 ---

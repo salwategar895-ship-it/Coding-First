@@ -30,15 +30,16 @@
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80">
 
   <!-- Theme Color Mobile -->
-  <meta name="theme-color" content="#0056FF">
+  <meta name="theme-color" content="#0876C9">
 
-  <!-- Favicon Vector SVG Inline (The Dynamic Tech Palette) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230056FF'/><path d='M30 35 L16 50 L30 65' stroke='white' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M70 35 L84 50 L70 65' stroke='%23FF6B00' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M56 28 L44 72' stroke='%2325D366' stroke-width='8' stroke-linecap='round'/></svg>">
+  <!-- Favicon Resmi Coding First Purwokerto (Ikon Gajah & Teks) -->
+  <link rel="icon" type="image/png" href="assets/images/logo-coding-first.png">
+  <link rel="apple-touch-icon" href="assets/images/logo-coding-first.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Poppins (Heading) & Inter (Body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet Utama -->
   <link rel="stylesheet" href="style.css">
@@ -61,22 +62,14 @@
        ========================================================================== -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <!-- Logo Branding -->
-      <a href="#beranda" class="logo" aria-label="Coding First Purwokerto Beranda">
-        <div class="logo-mark">
-          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="40" height="40" rx="10" fill="#0056FF"/>
-            <path d="M14 15L8 20L14 25" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M26 15L32 20L26 25" stroke="#FF6B00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22 12L18 28" stroke="#25D366" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="logo-text-group">
-          <div class="logo-text">
-            <span>Coding</span>First<span class="logo-dot">.</span>
-          </div>
-          <span class="logo-sub">Purwokerto</span>
-        </div>
+      <!-- Logo Branding Resmi Coding First Purwokerto -->
+      <a href="#beranda" class="logo brand-logo-link" aria-label="Coding First Purwokerto Beranda">
+        <img src="assets/images/logo-coding-first.png" 
+             alt="Logo Resmi Coding First Purwokerto" 
+             class="navbar-brand-logo" 
+             width="120" 
+             height="55">
+        <span class="logo-studio-badge">Purwokerto</span>
       </a>
 
       <!-- Hamburger Button (Mobile) -->
@@ -124,13 +117,35 @@
     <section id="beranda" class="hero-section">
       <div class="container hero-container">
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            Coding First Purwokerto • Your Future Education
+          <div class="hero-badge-group">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>
+              Coding First Purwokerto • Your Future Education
+            </div>
+            <div class="hero-mascot-pill">
+              <span class="m-emoji">🐘</span>
+              <span>Temui <strong>Fico</strong>, Maskot Resmi Kami!</span>
+            </div>
           </div>
           <h1 class="hero-title">
             Learning Today, <span class="text-highlight">Creating Tomorrow</span>. Let’s Create the Future Together!
           </h1>
+
+          <!-- Tagline & Slogan Visual Resmi: YOUR FUTURE EDUCATION -->
+          <div class="hero-tagline-brand-container">
+            <div class="hero-tagline-clean-frame">
+              <img src="assets/images/tagline-your-future-education.png" 
+                   alt="Slogan Resmi Coding First - YOUR FUTURE EDUCATION" 
+                   class="hero-tagline-img" 
+                   loading="eager"
+                   width="280"
+                   height="112">
+            </div>
+            <div class="hero-tagline-caption">
+              <span class="pulse-dot-tagline"></span>
+              Slogan Resmi • Lembaga Pendidikan Masa Depan Anak
+            </div>
+          </div>
           <p class="hero-subtitle">
             Lembaga pendidikan teknologi, bahasa, kreativitas, dan keterampilan masa depan untuk anak di Purwokerto. Kami membimbing anak bertransformasi dari penikmat menjadi pencipta masa depan melalui metode belajar yang seru, bermakna, dan ramah anak.
           </p>
@@ -177,9 +192,18 @@
           </div>
         </div>
 
-        <!-- Hero Visual Mockup -->
+        <!-- Hero Visual Mockup: Official Mascot Showcase (Fico) -->
         <div class="hero-visual">
-          <div class="hero-card-wrapper">
+          <div class="hero-card-wrapper hero-mascot-wrapper">
+            <!-- Balon Sapaan Fico -->
+            <div class="fico-speech-bubble" aria-label="Sapaan Fico Maskot Resmi">
+              <span class="fico-bubble-wave">👋</span>
+              <div class="fico-bubble-text">
+                <strong>Halo Teman-teman! Aku Fico!</strong>
+                <small>Maskot Resmi Coding First</small>
+              </div>
+            </div>
+
             <div class="floating-badge badge-top-left">
               <span class="f-icon">🤖</span>
               <div>
@@ -196,17 +220,19 @@
               </div>
             </div>
 
-            <div class="main-hero-image-box">
-              <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" 
-                   alt="Anak-anak belajar coding dan robotik di Coding First Purwokerto" 
-                   class="hero-img"
-                   loading="eager">
+            <div class="main-hero-image-box hero-mascot-box">
+              <img src="assets/images/mascot/fico-excited-waving.jpg" 
+                   alt="Fico - Maskot Resmi Coding First Purwokerto yang Ceria Mengajak Belajar Coding" 
+                   class="hero-mascot-img"
+                   loading="eager"
+                   width="480"
+                   height="480">
               <div class="hero-image-overlay">
                 <div class="overlay-tag">
                   <span class="pulse-circle"></span>
-                  Purwokerto Tech Learning Studio
+                  Official Brand Mascot • Fico
                 </div>
-                <p class="overlay-caption">"Mengembangkan keterampilan anak melalui coding, robotik, bahasa, dan kreativitas digital!"</p>
+                <p class="overlay-caption">"Belajar coding, robotik, dan berkreasi teknologi jadi seru bersama Fico!"</p>
                 <span class="overlay-author">— Coding First Purwokerto</span>
               </div>
             </div>
@@ -469,6 +495,25 @@
             <p class="course-main-desc">
               <strong>Tujuan:</strong> Mengembangkan kemampuan berpikir logis, kreatif, problem solving, dan keterampilan teknologi digital peserta didik melalui Game & Web Development serta Python.
             </p>
+
+            <!-- Rekomendasi Maskot Fico (Pose Laptop) -->
+            <div class="fico-card-endorsement">
+              <div class="fico-endorse-avatar-wrap">
+                <img src="assets/images/mascot/fico-laptop-coding.jpg" 
+                     alt="Fico Senang Belajar Coding dengan Laptop" 
+                     class="fico-endorse-avatar" 
+                     width="52" 
+                     height="52" 
+                     loading="lazy">
+              </div>
+              <div class="fico-endorse-text">
+                <div class="fico-endorse-title">
+                  <strong>Program Favorit Fico! 💻</strong>
+                  <span class="fico-mini-chip">Mascot Approved</span>
+                </div>
+                <p>"Dari bikin game di Scratch & Minecraft sampai coding Python seru!"</p>
+              </div>
+            </div>
 
             <!-- Pricing Box -->
             <div class="course-price-banner">
@@ -1015,6 +1060,23 @@
           </div>
         </div>
 
+        <!-- Maskot Fico: Semangat Eksplorasi & Learning by Doing -->
+        <div class="fico-learning-companion-banner">
+          <div class="fico-lcb-avatar">
+            <img src="assets/images/mascot/fico-laptop-coding.jpg" 
+                 alt="Fico Belajar dengan Gembira dan Rasa Ingin Tahu" 
+                 class="fico-lcb-img" 
+                 width="110" 
+                 height="110" 
+                 loading="lazy">
+          </div>
+          <div class="fico-lcb-text">
+            <span class="fico-lcb-badge">💡 Semangat Belajar Bersama Fico</span>
+            <h4>"Belajar Coding Itu Bukan Menghafal, Tapi Menciptakan!"</h4>
+            <p>Fico mengajak setiap anak bereksplorasi tanpa takut berbuat salah. Lewat alur <em>Explore &rarr; Create &rarr; Share</em>, anak-anak belajar berpikir logis mandiri, percaya diri, dan bangga atas setiap karya ciptaan mereka.</p>
+          </div>
+        </div>
+
         <!-- Metode Pendukung -->
         <div class="supporting-methods-container">
           <h3 class="text-center methods-heading">6 Metode Pendukung Pembelajaran</h3>
@@ -1372,6 +1434,23 @@
               </div>
             </div>
 
+            <!-- Fico Mascot Warm Encouragement Box (Pose Pemalu / Ramah) -->
+            <div class="fico-trial-reassurance">
+              <div class="fico-reassurance-avatar">
+                <img src="assets/images/mascot/fico-shy-cute.jpg" 
+                     alt="Fico Maskot Coding First Siap Menemanimu" 
+                     class="fico-shy-img"
+                     width="76"
+                     height="76"
+                     loading="lazy">
+              </div>
+              <div class="fico-reassurance-text">
+                <strong>Baru pertama kali & masih ragu? 🤗</strong>
+                <p>"Jangan khawatir! Di Coding First, kamu akan belajar santai dan seru bareng mentor ramah & Fico. Nggak perlu takut salah!"</p>
+                <span class="fico-author-tag">— Fico, Sahabat Belajarmu 🐘</span>
+              </div>
+            </div>
+
             <div class="trial-contact-direct">
               <p>Butuh informasi cepat dari admin kami?</p>
               <a href="https://wa.me/6287769678988?text=Halo%20Admin%20Coding%20First%20Purwokerto,%20saya%20ingin%20tanya%20jadwal%20Free%20Trial%20terdekat." 
@@ -1470,11 +1549,33 @@
               </button>
             </form>
 
-            <div id="trialAlertSuccess" class="form-feedback alert-success hidden">
-              <div class="feedback-icon">🎉</div>
-              <div>
-                <strong>Pendaftaran Berhasil Dikirim!</strong>
-                <p>Data telah disiapkan. Admin Coding First Purwokerto akan segera mengonfirmasi ketersediaan slot melalui nomor WhatsApp Anda.</p>
+            <!-- Feedback Validasi Ramah Fico (Pose Sedih/Perhatian jika data kurang) -->
+            <div id="trialAlertValidation" class="form-feedback alert-warning hidden" role="alert">
+              <div class="feedback-mascot-avatar">
+                <img src="assets/images/mascot/fico-sad.jpg" 
+                     alt="Fico Sedih Form Belum Lengkap" 
+                     class="fico-feedback-img" 
+                     width="52" 
+                     height="52">
+              </div>
+              <div class="feedback-text">
+                <strong>Ups, ada data yang belum lengkap nih... 🥺</strong>
+                <p id="trialValidationMsg">Mohon lengkapi semua data wajib bertanda bintang ya!</p>
+              </div>
+            </div>
+
+            <!-- Feedback Sukses Fico (Pose Ceria/Menyambut) -->
+            <div id="trialAlertSuccess" class="form-feedback alert-success hidden" role="alert">
+              <div class="feedback-mascot-avatar">
+                <img src="assets/images/mascot/fico-excited-waving.jpg" 
+                     alt="Fico Senang Pendaftaran Berhasil" 
+                     class="fico-feedback-img" 
+                     width="52" 
+                     height="52">
+              </div>
+              <div class="feedback-text">
+                <strong>Horeee! Pendaftaran Berhasil Disiapkan! 🎉</strong>
+                <p>Fico dan Admin Coding First Purwokerto sedang menghubungkan Anda ke WhatsApp untuk konfirmasi jadwal kelas Free Trial.</p>
               </div>
             </div>
           </div>
@@ -1607,23 +1708,34 @@
     <div class="container footer-content">
       <div class="footer-top">
         <div class="footer-brand">
-          <div class="logo">
-            <div class="logo-mark">
-              <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="40" height="40" rx="10" fill="#0056FF"/>
-                <path d="M14 15L8 20L14 25" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M26 15L32 20L26 25" stroke="#FF6B00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M22 12L18 28" stroke="#25D366" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="logo-text text-white">
-              <span>Coding</span>First<span class="logo-dot">.</span>
-            </div>
+          <div class="footer-brand-logo-wrap">
+            <a href="#beranda" aria-label="Coding First Purwokerto">
+              <img src="assets/images/logo-coding-first.png" 
+                   alt="Logo Resmi Coding First Purwokerto" 
+                   class="footer-logo-img"
+                   width="120"
+                   height="55">
+            </a>
           </div>
           <p class="footer-sub-brand">Purwokerto • Your Future Education</p>
           <p class="footer-tagline">
             "Learning Today, Creating Tomorrow. Let’s Create the Future Together." Lembaga pendidikan teknologi, bahasa, kreativitas, dan keterampilan masa depan untuk anak.
           </p>
+
+          <!-- Maskot Resmi Footer Accent -->
+          <div class="footer-mascot-badge">
+            <img src="assets/images/mascot/fico-excited-waving.jpg" 
+                 alt="Fico Maskot Resmi Coding First Purwokerto" 
+                 class="footer-mascot-avatar"
+                 width="44"
+                 height="44"
+                 loading="lazy">
+            <div class="footer-mascot-desc">
+              <span class="f-mascot-title">Fico — Maskot Resmi 🐘</span>
+              <span class="f-mascot-sub">Sahabat Belajar Teknologi & Kreativitas</span>
+            </div>
+          </div>
+
           <div class="social-links">
             <a href="https://instagram.com/coding.first" target="_blank" rel="noopener">📷 @coding.first</a>
             <a href="https://wa.me/6287769678988" target="_blank" rel="noopener">💬 0877-6967-8988</a>

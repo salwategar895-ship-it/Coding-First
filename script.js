@@ -35,10 +35,10 @@ window.selectTrialProgram = function (programIdentifier) {
       }
     }
 
-    // Feedback visual transisi warna oranye energi
+    // Feedback visual transisi warna brand Coding First
     selectElem.style.transition = 'all 0.3s ease';
-    selectElem.style.borderColor = '#FF6B00';
-    selectElem.style.boxShadow = '0 0 0 4px rgba(255, 107, 0, 0.28)';
+    selectElem.style.borderColor = '#0876C9';
+    selectElem.style.boxShadow = '0 0 0 4px rgba(8, 118, 201, 0.25)';
     setTimeout(function () {
       selectElem.style.borderColor = '';
       selectElem.style.boxShadow = '';
@@ -162,6 +162,8 @@ document.addEventListener('DOMContentLoaded', function () {
    * ----------------------------------------------------------------------- */
   const freeTrialForm = document.getElementById('freeTrialForm');
   const trialAlertSuccess = document.getElementById('trialAlertSuccess');
+  const trialAlertValidation = document.getElementById('trialAlertValidation');
+  const trialValidationMsg = document.getElementById('trialValidationMsg');
   const btnSubmitEmail = document.getElementById('btnSubmitEmail');
 
   function getTrialData() {
@@ -177,26 +179,50 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
+  function showValidationError(msg, targetInputId) {
+    if (trialAlertSuccess) trialAlertSuccess.classList.add('hidden');
+    if (trialAlertValidation && trialValidationMsg) {
+      trialValidationMsg.textContent = msg;
+      trialAlertValidation.classList.remove('hidden');
+      trialAlertValidation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      alert(msg);
+    }
+    if (targetInputId) {
+      const el = document.getElementById(targetInputId);
+      if (el) {
+        el.focus();
+        el.style.borderColor = '#FF6B00';
+        setTimeout(function () {
+          el.style.borderColor = '';
+        }, 2200);
+      }
+    }
+  }
+
   function validateTrialData(data) {
     if (!data.studentName) {
-      alert('Mohon masukkan nama lengkap anak.');
+      showValidationError('Mohon masukkan nama lengkap anak tercinta.', 'studentName');
       return false;
     }
     if (!data.studentAge) {
-      alert('Mohon masukkan usia / kelas sekolah anak.');
+      showValidationError('Mohon masukkan usia atau kelas sekolah anak.', 'studentAge');
       return false;
     }
     if (!data.parentName) {
-      alert('Mohon masukkan nama orang tua / wali.');
+      showValidationError('Mohon masukkan nama orang tua atau wali.', 'parentName');
       return false;
     }
     if (!data.whatsappNumber) {
-      alert('Mohon masukkan nomor WhatsApp aktif yang dapat dihubungi.');
+      showValidationError('Mohon masukkan nomor WhatsApp aktif yang dapat dihubungi.', 'whatsappNumber');
       return false;
     }
     if (!data.programInterest) {
-      alert('Mohon pilih salah satu program pembelajaran yang diminati.');
+      showValidationError('Mohon pilih salah satu program kursus yang diminati.', 'programInterest');
       return false;
+    }
+    if (trialAlertValidation) {
+      trialAlertValidation.classList.add('hidden');
     }
     return true;
   }
@@ -230,6 +256,10 @@ Mohon konfirmasi jadwal dan ketersediaan slot kelas terdekat. Terima kasih!`;
       const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodedMessage}`;
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      if (trialAlertValidation) {
+        trialAlertValidation.classList.add('hidden');
+      }
 
       if (trialAlertSuccess) {
         trialAlertSuccess.classList.remove('hidden');
@@ -270,6 +300,10 @@ ${data.parentName}`
 
       const mailtoUrl = `mailto:${ADMIN_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
       window.location.href = mailtoUrl;
+
+      if (trialAlertValidation) {
+        trialAlertValidation.classList.add('hidden');
+      }
 
       if (trialAlertSuccess) {
         trialAlertSuccess.classList.remove('hidden');

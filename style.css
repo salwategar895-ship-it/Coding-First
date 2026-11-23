@@ -788,7 +788,7 @@ a {
   margin: 0 auto;
 }
 
-/* Balon Sapaan Fico Maskot */
+/* Balon Sapaan Fico Maskot - Stable, Sharp & Clean */
 .fico-speech-bubble {
   position: absolute;
   top: -24px;
@@ -801,8 +801,15 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  z-index: 15;
-  animation: float 4s ease-in-out infinite alternate;
+  z-index: 25;
+  /* Card remains stable and sharp, no float drift */
+  transform: translateZ(0);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fico-speech-bubble:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 86, 255, 0.22);
 }
 
 .fico-speech-bubble::after {
@@ -861,18 +868,468 @@ a {
 .hero-mascot-box {
   background: radial-gradient(circle at center 35%, #FFFFFF 30%, #EBF4FF 85%, #DBEAFE 100%);
   border: 4px solid #FFFFFF;
+  position: relative;
+  user-select: none;
 }
 
+/* Status Pill: Live Mascot Animation Indicator */
+.fico-live-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 86, 255, 0.22);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 86, 255, 0.10);
+  pointer-events: none;
+}
+
+.fico-live-badge .live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10B981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: liveDotPulse 1.6s infinite;
+}
+
+@keyframes liveDotPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Stage Inner Container */
+.fico-stage-inner {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+  overflow: hidden;
+}
+
+/* Ambient Radial Energy Aura behind Fico */
+.fico-ambient-aura {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 86, 255, 0.16) 0%, rgba(255, 107, 0, 0.08) 45%, rgba(0, 86, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: ficoAuraPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes ficoAuraPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    opacity: 0.95;
+  }
+}
+
+/* Floating Code Particles / Sparks Stream */
+.fico-floating-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fico-spark {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0;
+  animation: ficoSparkFloat 3.6s ease-in-out infinite;
+}
+
+.fico-spark.sp-1 { top: 22%; left: 12%; font-size: 15px; color: var(--primary); animation-delay: 0s; }
+.fico-spark.sp-2 { top: 32%; right: 14%; font-size: 16px; color: var(--accent-orange); animation-delay: 0.8s; }
+.fico-spark.sp-3 { top: 58%; left: 8%; font-size: 18px; color: var(--accent-yellow); animation-delay: 1.4s; }
+.fico-spark.sp-4 { top: 18%; right: 24%; font-size: 13px; color: #10B981; animation-delay: 2.1s; }
+.fico-spark.sp-5 { top: 68%; right: 10%; font-size: 17px; color: var(--accent-yellow); animation-delay: 2.7s; }
+.fico-spark.sp-6 { top: 40%; left: 18%; font-size: 16px; color: var(--primary); animation-delay: 1.8s; }
+
+@keyframes ficoSparkFloat {
+  0% {
+    transform: translateY(14px) scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-38px) scale(1.15) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* Dynamic Floor Contact Shadow under Fico - Exact sync with Spring-Hop */
+.fico-ground-shadow {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 45, 89, 0.40) 0%, rgba(16, 45, 89, 0.16) 55%, transparent 75%);
+  pointer-events: none;
+  z-index: 2;
+  animation: ficoGroundShadow 1.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  transform-origin: center center;
+}
+
+@keyframes ficoGroundShadow {
+  0% {
+    transform: translateX(-50%) scale(1, 0.95);
+    opacity: 0.55;
+  }
+  14% {
+    /* Fico reaches ground compression squash */
+    transform: translateX(-50%) scale(1.24, 1.15);
+    opacity: 0.75;
+  }
+  32% {
+    /* Upward thrust */
+    transform: translateX(-50%) scale(0.85, 0.8);
+    opacity: 0.4;
+  }
+  48% {
+    /* Fico apex high in mid-air */
+    transform: translateX(-50%) scale(0.64, 0.6);
+    opacity: 0.22;
+  }
+  64% {
+    /* Floating hang-time */
+    transform: translateX(-50%) scale(0.72, 0.65);
+    opacity: 0.28;
+  }
+  78% {
+    /* Accelerating descent */
+    transform: translateX(-50%) scale(0.92, 0.85);
+    opacity: 0.45;
+  }
+  88% {
+    /* Landing impact squash */
+    transform: translateX(-50%) scale(1.28, 1.2);
+    opacity: 0.8;
+  }
+  94% {
+    /* Rebound bounce */
+    transform: translateX(-50%) scale(0.96, 0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-50%) scale(1, 0.95);
+    opacity: 0.55;
+  }
+}
+
+/* ==========================================================================
+   FICO HIGH-ENERGY CONTINUOUS LOOPING ANIMATION RIG
+   Physics-based Spring-Hop with Squash & Stretch
+   ========================================================================== */
+.fico-spring-rig {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ficoBouncyHop 1.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+  transform-origin: 50% 86%;
+  will-change: transform;
+  cursor: pointer;
+}
+
+/* Squash & Stretch Bouncy Hop Keyframes */
+@keyframes ficoBouncyHop {
+  0% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  14% {
+    /* Crouch / Squash compression before launch */
+    transform: translateY(8px) scale(1.08, 0.90);
+  }
+  30% {
+    /* Explosive upward launch stretch */
+    transform: translateY(-18px) scale(0.95, 1.06);
+  }
+  48% {
+    /* High energetic apex jump */
+    transform: translateY(-36px) scale(1.02, 1.01);
+  }
+  62% {
+    /* Floating apex hang-time */
+    transform: translateY(-30px) scale(1, 1);
+  }
+  76% {
+    /* Descent stretch */
+    transform: translateY(-12px) scale(0.97, 1.04);
+  }
+  88% {
+    /* Landing compression squash */
+    transform: translateY(9px) scale(1.09, 0.89);
+  }
+  94% {
+    /* Spring rebound */
+    transform: translateY(-4px) scale(0.99, 1.02);
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+}
+
+/* Head Bobbing & Cheerful Tilting Wrapper */
+.fico-head-tilt-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ficoHeadBobTilt 1.6s ease-in-out infinite;
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+@keyframes ficoHeadBobTilt {
+  0% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  24% {
+    transform: rotate(-4.5deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(1deg) translateY(0px);
+  }
+  74% {
+    transform: rotate(5deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+}
+
+/* Base Mascot Character Image */
 .hero-mascot-img {
   width: 100%;
   height: 480px;
   object-fit: contain;
   display: block;
-  transition: transform var(--transition-normal);
+  pointer-events: auto;
 }
 
-.hero-mascot-box:hover .hero-mascot-img {
-  transform: scale(1.03);
+.animated-fico-img {
+  filter: drop-shadow(0 14px 24px rgba(0, 86, 255, 0.12));
+}
+
+/* --------------------------------------------------------------------------
+   ARTICULATED MOTION OVERLAYS
+   Ears Flapping, Trunk Swish, Arm Waving & Pumping
+   ----------------------------------------------------------------------- */
+
+/* 1. Energetic Ear Flapping (Left & Right 3D perspective wings) */
+.fico-ear-wing {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.fico-ear-wing.ear-left {
+  top: 14%;
+  left: 17%;
+  width: 82px;
+  height: 105px;
+  background: radial-gradient(circle at 60% 50%, rgba(255, 182, 193, 0.75) 25%, rgba(0, 86, 255, 0.35) 70%, transparent 100%);
+  animation: ficoEarFlapLeft 1.2s ease-in-out infinite;
+  transform-origin: 85% 65%;
+  filter: blur(2px);
+}
+
+.fico-ear-wing.ear-right {
+  top: 14%;
+  right: 17%;
+  width: 82px;
+  height: 105px;
+  background: radial-gradient(circle at 40% 50%, rgba(255, 182, 193, 0.75) 25%, rgba(0, 86, 255, 0.35) 70%, transparent 100%);
+  animation: ficoEarFlapRight 1.2s ease-in-out infinite;
+  transform-origin: 15% 65%;
+  filter: blur(2px);
+}
+
+@keyframes ficoEarFlapLeft {
+  0%, 100% {
+    transform: perspective(400px) rotateY(0deg) rotateZ(0deg) scaleX(1);
+  }
+  28% {
+    transform: perspective(400px) rotateY(-26deg) rotateZ(-4deg) scaleX(0.88);
+  }
+  52% {
+    transform: perspective(400px) rotateY(20deg) rotateZ(3deg) scaleX(1.08);
+  }
+  78% {
+    transform: perspective(400px) rotateY(-18deg) rotateZ(-2deg) scaleX(0.92);
+  }
+}
+
+@keyframes ficoEarFlapRight {
+  0%, 100% {
+    transform: perspective(400px) rotateY(0deg) rotateZ(0deg) scaleX(1);
+  }
+  28% {
+    transform: perspective(400px) rotateY(26deg) rotateZ(4deg) scaleX(0.88);
+  }
+  52% {
+    transform: perspective(400px) rotateY(-20deg) rotateZ(-3deg) scaleX(1.08);
+  }
+  78% {
+    transform: perspective(400px) rotateY(18deg) rotateZ(2deg) scaleX(0.92);
+  }
+}
+
+/* 2. Playful Trunk Swish & Curl Overlay */
+.fico-trunk-overlay {
+  position: absolute;
+  top: 38%;
+  left: 48%;
+  width: 48px;
+  height: 72px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(0, 86, 255, 0.3) 0%, rgba(0, 166, 237, 0.15) 60%, transparent 100%);
+  border-radius: 40% 40% 60% 60%;
+  pointer-events: none;
+  z-index: 7;
+  animation: ficoTrunkSwish 1.4s ease-in-out infinite;
+  transform-origin: 50% 12%;
+  filter: blur(2px);
+}
+
+@keyframes ficoTrunkSwish {
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  25% {
+    transform: rotate(-12deg) scaleY(1.06) skewX(-4deg);
+  }
+  50% {
+    transform: rotate(10deg) scaleY(0.95) skewX(5deg);
+  }
+  75% {
+    transform: rotate(-8deg) scaleY(1.04) skewX(-3deg);
+  }
+}
+
+/* 3. Enthusiastic Right Arm Waving & Left Arm Pumping Actions */
+.fico-arm-action {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fico-arm-action.arm-right-wave {
+  top: 24%;
+  right: 17%;
+  width: 65px;
+  height: 65px;
+  animation: ficoRightArmWave 0.8s ease-in-out infinite;
+  transform-origin: 20% 80%;
+}
+
+.arm-wave-hand {
+  font-size: 26px;
+  display: inline-block;
+  filter: drop-shadow(0 2px 8px rgba(0, 86, 255, 0.25));
+}
+
+@keyframes ficoRightArmWave {
+  0%, 100% {
+    transform: rotate(-10deg) scale(1);
+  }
+  30% {
+    transform: rotate(22deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(-14deg) scale(0.96);
+  }
+  85% {
+    transform: rotate(18deg) scale(1.06);
+  }
+}
+
+.fico-arm-action.arm-left-pump {
+  top: 27%;
+  left: 17%;
+  width: 60px;
+  height: 60px;
+  animation: ficoLeftArmPump 1.6s ease-in-out infinite;
+  transform-origin: 80% 80%;
+}
+
+.arm-pump-star {
+  font-size: 22px;
+  display: inline-block;
+  color: var(--accent-yellow);
+}
+
+@keyframes ficoLeftArmPump {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  24% {
+    transform: translateY(5px) rotate(6deg) scale(0.95);
+  }
+  48% {
+    transform: translateY(-14px) rotate(-16deg) scale(1.12);
+  }
+  64% {
+    transform: translateY(-10px) rotate(-10deg) scale(1.05);
+  }
+  88% {
+    transform: translateY(4px) rotate(4deg) scale(0.96);
+  }
+}
+
+/* Turbo Bounce Interactive Mode (Triggered on Click or Hover) */
+.fico-spring-rig.turbo-active {
+  animation: ficoTurboHop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 2;
+}
+
+@keyframes ficoTurboHop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(12px) scale(1.14, 0.84); }
+  50% { transform: translateY(-52px) scale(1.02, 1.05) rotate(4deg); }
+  75% { transform: translateY(-40px) scale(0.98, 1); }
+  90% { transform: translateY(10px) scale(1.12, 0.88); }
 }
 
 .hero-img {
@@ -882,14 +1339,17 @@ a {
   display: block;
 }
 
+/* Stable Bottom Hero Image Overlay */
 .hero-image-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgba(16, 45, 89, 0.95) 0%, rgba(16, 45, 89, 0.55) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(16, 45, 89, 0.95) 0%, rgba(16, 45, 89, 0.65) 60%, transparent 100%);
   color: #FFFFFF;
   padding: 30px 24px 20px;
+  z-index: 10;
+  pointer-events: none;
 }
 
 .overlay-tag {
@@ -933,6 +1393,7 @@ a {
   color: #94A3B8;
 }
 
+/* Floating Callout Badges - Pinned Clean, Sharp & Stable (No Float Shake) */
 .floating-badge {
   position: absolute;
   display: flex;
@@ -942,10 +1403,17 @@ a {
   backdrop-filter: blur(8px);
   padding: 12px 18px;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 10px 28px rgba(16, 45, 89, 0.12);
   border: 1px solid var(--border-light);
-  z-index: 10;
-  animation: float 4s ease-in-out infinite alternate;
+  z-index: 20;
+  /* Stably anchored: no floating jitter */
+  transform: translateZ(0);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.floating-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(16, 45, 89, 0.18);
 }
 
 .floating-badge strong {
@@ -973,13 +1441,7 @@ a {
 .badge-bottom-right {
   bottom: 35px;
   right: -25px;
-  animation-delay: 2s;
   border-left: 4px solid var(--primary);
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-10px); }
 }
 
 /* --------------------------------------------------------------------------
@@ -3201,5 +3663,632 @@ a {
   .floating-wa-btn {
     width: 54px;
     height: 54px;
+  }
+}
+
+
+/* ==========================================================================
+   DOKUMENTASI PEMBELAJARAN NYATA (REAL LEARNING DOCUMENTATION & SOCIAL PROOF)
+   Integrasi Foto Bukti Nyata: Scratch Coding, Mentoring, Bootcamp & Showcase
+   ========================================================================== */
+
+/* 1. Real Doc Box Inside Course Card (Section 03) */
+.course-real-doc-box {
+  margin: 16px 0;
+  background-color: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.course-real-doc-box:hover {
+  border-color: #93C5FD;
+  box-shadow: 0 4px 14px rgba(0, 86, 255, 0.08);
+}
+
+.real-doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.real-doc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #EBF4FF;
+  color: var(--primary);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.real-doc-tagline {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.real-doc-img-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #1E293B;
+  aspect-ratio: 16 / 9;
+}
+
+.real-doc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.real-doc-img-wrap:hover .real-doc-img {
+  transform: scale(1.05);
+}
+
+.real-doc-zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(16, 45, 89, 0.85);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--transition-fast);
+  pointer-events: none;
+}
+
+.real-doc-img-wrap:hover .real-doc-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.real-doc-caption {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+/* 2. Real Mentoring Spotlight Card (Section 04 - Pendekatan Belajar) */
+.workflow-real-mentoring-card {
+  margin-top: 48px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0F7FF 100%);
+  border: 2px solid #DBEAFE;
+  border-radius: var(--radius-2xl);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 86, 255, 0.08);
+}
+
+.mentoring-card-visual {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+
+.mentoring-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.mentoring-card-visual:hover .mentoring-card-img {
+  transform: scale(1.04);
+}
+
+.mentoring-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(16, 185, 129, 0.94);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.mentoring-card-content h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.mentoring-card-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin-bottom: 16px;
+}
+
+.mentoring-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mentoring-bullets li {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy-deep);
+}
+
+/* 3. Real Event & Bootcamp Spotlight Card (Section 05 - Bentuk Layanan) */
+.bootcamp-real-event-card {
+  margin-top: 48px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
+  border: 2px solid #FDE68A;
+  border-radius: var(--radius-2xl);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.08);
+}
+
+.bootcamp-event-visual {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+
+.bootcamp-event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.bootcamp-event-visual:hover .bootcamp-event-img {
+  transform: scale(1.04);
+}
+
+.bootcamp-badge-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(255, 107, 0, 0.94);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.bootcamp-event-content h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.bootcamp-event-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin-bottom: 16px;
+}
+
+.bootcamp-feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.b-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1px solid #FCD34D;
+  color: #B45309;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.08);
+}
+
+/* 4. Outcomes Showcase Real Collab Card (Section 06 - Keunggulan) */
+.outcomes-real-collab-card {
+  margin-top: 40px;
+  background: #FFFFFF;
+  border: 2px solid var(--primary-border);
+  border-radius: var(--radius-2xl);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 86, 255, 0.08);
+}
+
+.collab-visual-wrap {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+}
+
+.collab-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.collab-visual-wrap:hover .collab-visual-img {
+  transform: scale(1.04);
+}
+
+.collab-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(0, 86, 255, 0.94);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.collab-content h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.collab-content p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin-bottom: 16px;
+}
+
+/* 5. DEDICATED SECTION 07: DOKUMENTASI & GALERI BELAJAR NYATA */
+.documentation-section {
+  background-color: #F8FAFC;
+  position: relative;
+}
+
+.doc-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.doc-gallery-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(16, 45, 89, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.doc-gallery-card:hover {
+  transform: translateY(-6px);
+  border-color: #93C5FD;
+  box-shadow: 0 16px 36px rgba(0, 86, 255, 0.12);
+}
+
+.doc-card-media {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background-color: #1E293B;
+  cursor: pointer;
+}
+
+.doc-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.doc-card-media:hover .doc-card-img {
+  transform: scale(1.06);
+}
+
+.doc-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: #FFFFFF;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+.badge-cat-blue { background: rgba(0, 86, 255, 0.92); }
+.badge-cat-green { background: rgba(16, 185, 129, 0.92); }
+.badge-cat-orange { background: rgba(255, 107, 0, 0.92); }
+.badge-cat-amber { background: rgba(217, 119, 6, 0.92); }
+
+.doc-card-body {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.doc-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.doc-card-body p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.doc-card-action {
+  margin-top: auto;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 12px;
+}
+
+.doc-zoom-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.doc-zoom-btn:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* Trust Bar / Social Proof Highlights */
+.doc-trust-bar {
+  margin-top: 48px;
+  background: linear-gradient(135deg, #0056FF 0%, #102D59 100%);
+  border-radius: var(--radius-2xl);
+  padding: 28px 36px;
+  color: #FFFFFF;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  box-shadow: 0 12px 36px rgba(0, 86, 255, 0.20);
+}
+
+.doc-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.doc-trust-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.doc-trust-item strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+
+.doc-trust-item span {
+  display: block;
+  font-size: 12.5px;
+  color: #BFDBFE;
+  line-height: 1.35;
+}
+
+/* Lightbox Modal for Real Photos */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal.hidden {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 45, 89, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 2;
+  background: #FFFFFF;
+  border-radius: var(--radius-2xl);
+  max-width: 760px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(16, 45, 89, 0.7);
+  color: #FFFFFF;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+  z-index: 10;
+}
+
+.lightbox-close-btn:hover {
+  background: #FF6B00;
+}
+
+.lightbox-img-wrap {
+  width: 100%;
+  max-height: 500px;
+  overflow: hidden;
+  background-color: #0F172A;
+  border-top-left-radius: var(--radius-2xl);
+  border-top-right-radius: var(--radius-2xl);
+}
+
+.lightbox-img-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-info {
+  padding: 24px 28px;
+}
+
+.lightbox-info h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.lightbox-info p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin-bottom: 18px;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Responsive adjustments for documentation components */
+@media (max-width: 992px) {
+  .doc-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workflow-real-mentoring-card,
+  .bootcamp-real-event-card,
+  .outcomes-real-collab-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .doc-trust-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .doc-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-trust-bar {
+    grid-template-columns: 1fr;
+    padding: 20px;
   }
 }

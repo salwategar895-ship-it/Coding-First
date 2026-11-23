@@ -351,4 +351,104 @@ ${message}`;
     });
   }
 
+  /* --------------------------------------------------------------------------
+   * 8. INTERAKTIVITAS ANIMASI MASKOT FICO (Hero Mascot Animation)
+   * Efek Turbo Hop & Perayaan Ceria saat Interaksi Pengguna
+   * -------------------------------------------------------------------------- */
+  const ficoSpringRig = document.getElementById('ficoSpringRig');
+  const ficoBubbleText = document.querySelector('.fico-bubble-text');
+
+  if (ficoSpringRig) {
+    let turboTimer = null;
+    let originalTitle = 'Halo Teman-teman! Aku Fico!';
+    let originalSub = 'Maskot Resmi Coding First';
+
+    if (ficoBubbleText) {
+      const strongEl = ficoBubbleText.querySelector('strong');
+      const smallEl = ficoBubbleText.querySelector('small');
+      if (strongEl) originalTitle = strongEl.textContent;
+      if (smallEl) originalSub = smallEl.textContent;
+    }
+
+    function triggerFicoCelebration() {
+      ficoSpringRig.classList.add('turbo-active');
+
+      if (ficoBubbleText) {
+        const strongEl = ficoBubbleText.querySelector('strong');
+        const smallEl = ficoBubbleText.querySelector('small');
+        if (strongEl) strongEl.textContent = '🎉 Yaaay! Ayo Belajar Coding Bareng Fico! 🚀';
+        if (smallEl) smallEl.textContent = 'Masa Depan Hebat Dimulai Hari Ini!';
+      }
+
+      clearTimeout(turboTimer);
+      turboTimer = setTimeout(function () {
+        ficoSpringRig.classList.remove('turbo-active');
+        if (ficoBubbleText) {
+          const strongEl = ficoBubbleText.querySelector('strong');
+          const smallEl = ficoBubbleText.querySelector('small');
+          if (strongEl) strongEl.textContent = originalTitle;
+          if (smallEl) smallEl.textContent = originalSub;
+        }
+      }, 3200);
+    }
+
+    ficoSpringRig.addEventListener('click', triggerFicoCelebration);
+    ficoSpringRig.addEventListener('mouseenter', function () {
+      if (!ficoSpringRig.classList.contains('turbo-active')) {
+        ficoSpringRig.style.filter = 'drop-shadow(0 18px 30px rgba(0, 86, 255, 0.28))';
+      }
+    });
+    ficoSpringRig.addEventListener('mouseleave', function () {
+      ficoSpringRig.style.filter = '';
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 9. LIGHTBOX MODAL DOKUMENTASI KEGIATAN KELAS & BOOTCAMP
+   * -------------------------------------------------------------------------- */
+  const lightboxModal = document.getElementById('docLightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const docZoomButtons = document.querySelectorAll('.doc-zoom-btn, .doc-clickable-preview');
+
+  if (lightboxModal && lightboxImg) {
+    docZoomButtons.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const fullSrc = btn.getAttribute('data-full-img') || btn.querySelector('img')?.getAttribute('src');
+        const title = btn.getAttribute('data-title') || 'Dokumentasi Resmi Coding First Purwokerto';
+        const desc = btn.getAttribute('data-desc') || 'Aktivitas belajar nyata siswa kelas coding, robotik, dan bootcamp intensif.';
+
+        if (fullSrc) {
+          lightboxImg.src = fullSrc;
+          if (lightboxTitle) lightboxTitle.textContent = title;
+          if (lightboxDesc) lightboxDesc.textContent = desc;
+          lightboxModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lightboxImg) lightboxImg.src = '';
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', function (e) {
+      if (e.target === lightboxModal || e.target.classList.contains('lightbox-backdrop')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
 });

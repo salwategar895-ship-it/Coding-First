@@ -89,6 +89,7 @@
           <li><a href="#pendekatan" class="nav-link">Pendekatan</a></li>
           <li><a href="#layanan" class="nav-link">Layanan</a></li>
           <li><a href="#keunggulan" class="nav-link">Keunggulan</a></li>
+          <li><a href="#dokumentasi" class="nav-link">Dokumentasi</a></li>
           <li><a href="#kemitraan" class="nav-link">Kemitraan</a></li>
           <li><a href="#kontak" class="nav-link">Kontak</a></li>
         </ul>
@@ -220,13 +221,63 @@
               </div>
             </div>
 
-            <div class="main-hero-image-box hero-mascot-box">
-              <img src="assets/images/mascot/fico-excited-waving.jpg" 
-                   alt="Fico - Maskot Resmi Coding First Purwokerto yang Ceria Mengajak Belajar Coding" 
-                   class="hero-mascot-img"
-                   loading="eager"
-                   width="480"
-                   height="480">
+            <div class="main-hero-image-box hero-mascot-box" id="heroMascotStage">
+              <!-- Live Animation Badge Indicator -->
+              <div class="fico-live-badge" title="Animasi Berkelanjutan Fluid 60FPS">
+                <span class="live-dot"></span>
+                <span>Animasi Fico • Live 60FPS</span>
+              </div>
+
+              <!-- Animated Fico Mascot Stage -->
+              <div class="fico-stage-inner">
+                <!-- Ambient Tech Energy Aura -->
+                <div class="fico-ambient-aura"></div>
+
+                <!-- Floating Code Sparks Stream -->
+                <div class="fico-floating-sparks" aria-hidden="true">
+                  <span class="fico-spark sp-1">&lt;/&gt;</span>
+                  <span class="fico-spark sp-2">&#123;&nbsp;&#125;</span>
+                  <span class="fico-spark sp-3">✨</span>
+                  <span class="fico-spark sp-4">01</span>
+                  <span class="fico-spark sp-5">⭐</span>
+                  <span class="fico-spark sp-6">🚀</span>
+                </div>
+
+                <!-- Realistic Floor Contact Shadow (Sync with Hop Squash & Stretch) -->
+                <div class="fico-ground-shadow" aria-hidden="true"></div>
+
+                <!-- Spring-Hop Physics Character Rig (Squash & Stretch Dynamics) -->
+                <div class="fico-spring-rig" id="ficoSpringRig" title="Klik Fico untuk High-Energy Turbo Hop! 🎉">
+                  <!-- Head, Goggles & Body Bob-and-Tilt Wrapper -->
+                  <div class="fico-head-tilt-wrapper">
+                    <!-- Base Character Image (High Resolution Fico Reference) -->
+                    <img src="assets/images/mascot/fico-excited-waving.jpg" 
+                         alt="Fico - Maskot Resmi Coding First Purwokerto yang Ceria Mengajak Belajar Coding" 
+                         class="hero-mascot-img animated-fico-img"
+                         loading="eager"
+                         width="480"
+                         height="480">
+
+                    <!-- Articulated Motion Overlays for High-Energy Movements -->
+                    <!-- 1. Energetic Ear Flapping (Left & Right 3D Perspective Wings) -->
+                    <div class="fico-ear-wing ear-left" aria-hidden="true"></div>
+                    <div class="fico-ear-wing ear-right" aria-hidden="true"></div>
+
+                    <!-- 2. Playful Trunk Swish & Curl Overlay -->
+                    <div class="fico-trunk-overlay" aria-hidden="true"></div>
+
+                    <!-- 3. Enthusiastic Right Arm Waving & Left Arm Pumping -->
+                    <div class="fico-arm-action arm-right-wave" aria-hidden="true" title="Fico Melambai Semangat">
+                      <span class="arm-wave-hand">👋</span>
+                    </div>
+                    <div class="fico-arm-action arm-left-pump" aria-hidden="true" title="Fico Pompa Semangat">
+                      <span class="arm-pump-star">✨</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stable Bottom Hero Image Overlay -->
               <div class="hero-image-overlay">
                 <div class="overlay-tag">
                   <span class="pulse-circle"></span>
@@ -513,6 +564,30 @@
                 </div>
                 <p>"Dari bikin game di Scratch & Minecraft sampai coding Python seru!"</p>
               </div>
+            </div>
+
+            <!-- Bukti Pembelajaran Nyata: Kelas Coding Scratch & Logika -->
+            <div class="course-real-doc-box">
+              <div class="real-doc-header">
+                <span class="real-doc-badge">📸 Dokumentasi Kelas Nyata</span>
+                <span class="real-doc-tagline">Praktik Langsung di Depan Laptop</span>
+              </div>
+              <div class="real-doc-img-wrap doc-clickable-preview" 
+                   data-full-img="assets/images/documentation/coding-scratch-practice.png"
+                   data-title="Praktik Langsung Coding & Scratch Game Development"
+                   data-desc="Siswa Coding First Purwokerto antusias mempraktikkan algoritma logika dan perancangan game interaktif menggunakan Scratch di laptop."
+                   title="Klik untuk memperbesar foto dokumentasi">
+                <img src="assets/images/documentation/coding-scratch-practice.png" 
+                     alt="Dokumentasi Nyata Siswa Coding First Purwokerto Belajar Coding dan Scratch" 
+                     class="real-doc-img" 
+                     loading="lazy"
+                     width="420"
+                     height="220">
+                <div class="real-doc-zoom-hint">🔍 Perbesar Foto</div>
+              </div>
+              <p class="real-doc-caption">
+                <strong>Aktivitas Nyata:</strong> Siswa mempraktikkan alur logika blok, debugging program, dan merancang game interaktif secara mandiri dengan bimbingan mentor ramah.
+              </p>
             </div>
 
             <!-- Pricing Box -->
@@ -1113,6 +1188,36 @@
             </div>
           </div>
         </div>
+
+        <!-- Dokumentasi Nyata: Interaksi Mentor & Siswa (Social Proof Pendampingan) -->
+        <div class="workflow-real-mentoring-card">
+          <div class="mentoring-card-visual doc-clickable-preview"
+               data-full-img="assets/images/documentation/mentor-student-interaction.jpg"
+               data-title="Interaksi Nyata Mentor & Siswa Coding First Purwokerto"
+               data-desc="Pendampingan personal yang sabar dan komunikatif, memastikan anak memahami esensi logika coding tanpa tekanan."
+               title="Klik untuk memperbesar foto dokumentasi">
+            <img src="assets/images/documentation/mentor-student-interaction.jpg" 
+                 alt="Dokumentasi Nyata Interaksi Guru dan Siswa Coding First Purwokerto" 
+                 class="mentoring-card-img" 
+                 loading="lazy"
+                 width="480"
+                 height="320">
+            <span class="mentoring-badge">🤝 Pendampingan Humanis 1-on-1</span>
+            <div class="real-doc-zoom-hint">🔍 Perbesar Foto</div>
+          </div>
+          <div class="mentoring-card-content">
+            <span class="section-tag tag-emerald">Bukti Nyata Di Kelas</span>
+            <h3>Pendampingan Personal: Mentor Ramah, Sabar, & Komunikatif</h3>
+            <p>
+              Di Coding First, kami percaya setiap anak memiliki ritme belajar yang unik. Dokumentasi foto nyata di samping menunjukkan bagaimana mentor kami mendampingi siswa secara langsung: duduk bersama, mendengarkan gagasan anak, dan membimbing pemecahan masalah algoritma secara suportif dan penuh kesabaran.
+            </p>
+            <ul class="mentoring-bullets">
+              <li>✅ <strong>Rasio Murid-Mentor Kecil:</strong> Maksimal 4–6 anak per mentor agar setiap progres terpantau.</li>
+              <li>✅ <strong>Tanya-Jawab Interaktif:</strong> Membiasakan anak berpikir kritis dan berani mengutarakan ide.</li>
+              <li>✅ <strong>Lingkungan Belajar Positif:</strong> Ruang eksplorasi yang aman tanpa takut berbuat salah.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1182,6 +1287,36 @@
             <div class="s-category cat-amber">Custom</div>
             <h3>Program Khusus Mitra</h3>
             <p>Penyusunan modul pelatihan custom untuk CSR perusahaan, dinas pemerintah, komunitas anak, dan organisasi sosial.</p>
+          </div>
+        </div>
+
+        <!-- Dokumentasi Nyata: Wisuda & Sertifikasi Bootcamp Selebgram Cilik -->
+        <div class="bootcamp-real-event-card">
+          <div class="bootcamp-event-visual doc-clickable-preview"
+               data-full-img="assets/images/documentation/bootcamp-selebgram-cilik.jpg"
+               data-title="Wisuda & Sertifikasi Resmi Bootcamp Selebgram Cilik Coding First"
+               data-desc="Kebanggaan peserta bootcamp saat menerima sertifikat kelulusan resmi Coding First Purwokerto setelah sukses menyelesaikan program intensif."
+               title="Klik untuk memperbesar foto dokumentasi">
+            <img src="assets/images/documentation/bootcamp-selebgram-cilik.jpg" 
+                 alt="Dokumentasi Wisuda Bootcamp Selebgram Cilik Coding First Purwokerto" 
+                 class="bootcamp-event-img" 
+                 loading="lazy"
+                 width="480"
+                 height="320">
+            <span class="bootcamp-badge-tag">🏆 Wisuda & Sertifikasi Resmi</span>
+            <div class="real-doc-zoom-hint">🔍 Perbesar Foto</div>
+          </div>
+          <div class="bootcamp-event-content">
+            <span class="section-tag tag-orange">Bukti Nyata Bootcamp & Event</span>
+            <h3>Bootcamp Selebgram Cilik: Paduan Teknologi & Kreativitas Digital</h3>
+            <p>
+              Program Bootcamp dan Holiday Class di Coding First dirancang untuk memadukan kecakapan teknologi, rasa percaya diri di depan kamera, etika digital, dan keterampilan presentasi publik. Foto dokumentasi nyata di samping mengabadikan senyum kebanggaan para siswa saat menerima sertifikat kelulusan portofolio karya mereka.
+            </p>
+            <div class="bootcamp-feature-chips">
+              <span class="b-chip">🎓 Sertifikat Portofolio Resmi</span>
+              <span class="b-chip">🎬 Public Speaking & Kreasi Konten</span>
+              <span class="b-chip">🌟 Pembentukan Karakter Positif</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1304,16 +1439,221 @@
             </div>
           </div>
         </div>
+
+        <!-- Dokumentasi Nyata: Kolaborasi Tim & Showcase Siswa (Social Proof Outcomes) -->
+        <div class="outcomes-real-collab-card">
+          <div class="collab-visual-wrap doc-clickable-preview"
+               data-full-img="assets/images/documentation/creative-students-showcase.jpg"
+               data-title="Kolaborasi Tim & Showcase Karya Siswa Coding First"
+               data-desc="Kebersamaan dan antusiasme siswa saat mempresentasikan hasil karya teknologi dan berkolaborasi dalam tim."
+               title="Klik untuk memperbesar foto dokumentasi">
+            <img src="assets/images/documentation/creative-students-showcase.jpg" 
+                 alt="Dokumentasi Kolaborasi dan Showcase Karya Siswa Coding First Purwokerto" 
+                 class="collab-visual-img" 
+                 loading="lazy"
+                 width="480"
+                 height="320">
+            <span class="collab-tag">🌟 Kolaborasi & Unjuk Karya</span>
+            <div class="real-doc-zoom-hint">🔍 Perbesar Foto</div>
+          </div>
+          <div class="collab-content">
+            <span class="section-tag tag-emerald">Bukti Nyata Hasil Belajar</span>
+            <h3>Membangun Kepercayaan Diri Lewat Karya Cipta Bersama</h3>
+            <p>
+              Di Coding First, anak-anak tidak sekadar duduk menghafal materi di depan layar. Mereka saling bertukar ide kreatif, berkolaborasi memecahkan tantangan algoritma, dan bangga memamerkan proyek teknologi ciptaan mereka. Inilah bukti nyata transformasi <em>"From Learners to Creators"</em>.
+            </p>
+            <a href="#dokumentasi" class="btn btn-outline btn-sm">Lihat Seluruh Galeri Dokumentasi &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         BAGIAN 8: Kolaborasi dan Kemitraan (07)
+         BAGIAN 7: Galeri & Dokumentasi Kegiatan Nyata (07)
+         ========================================================================== -->
+    <section id="dokumentasi" class="section documentation-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag tag-blue">07 • Dokumentasi & Galeri Nyata</span>
+          <h2 class="section-heading">Bukti Nyata Aktivitas Belajar di Coding First</h2>
+          <p class="section-desc">
+            Bukan sekadar klaim dan teori. Lihat langsung bagaimana anak-anak aktif bereksplorasi, berkarya, berkolaborasi, dan merayakan pencapaian belajar teknologi mereka bersama mentor ramah Coding First Purwokerto.
+          </p>
+        </div>
+
+        <!-- Grid 4 Foto Dokumentasi Nyata -->
+        <div class="doc-gallery-grid">
+          <!-- 1. Foto Kelas Coding / Scratch -->
+          <article class="doc-gallery-card">
+            <div class="doc-card-media doc-clickable-preview"
+                 data-full-img="assets/images/documentation/coding-scratch-practice.png"
+                 data-title="Praktik Coding & Game Scratch Interaktif"
+                 data-desc="Siswa kelas coding antusias menyusun blok logika algoritma di laptop mereka masing-masing, menciptakan game edukasi yang fungsional dan kreatif."
+                 title="Klik untuk memperbesar foto">
+              <img src="assets/images/documentation/coding-scratch-practice.png" 
+                   alt="Dokumentasi Praktik Kelas Scratch Coding First Purwokerto" 
+                   class="doc-card-img" 
+                   loading="lazy"
+                   width="400"
+                   height="240">
+              <span class="doc-card-badge badge-cat-blue">💻 Kelas Coding</span>
+              <div class="real-doc-zoom-hint">🔍 Klik untuk Zoom</div>
+            </div>
+            <div class="doc-card-body">
+              <h3>Hands-on Scratch & Logika Algoritma</h3>
+              <p>Siswa mempraktikkan computational thinking secara visual dan terstruktur, menyusun logika game interaktif mereka sendiri di laptop.</p>
+              <div class="doc-card-action">
+                <button type="button" class="doc-zoom-btn" 
+                        data-full-img="assets/images/documentation/coding-scratch-practice.png"
+                        data-title="Praktik Coding & Game Scratch Interaktif"
+                        data-desc="Siswa kelas coding antusias menyusun blok logika algoritma di laptop mereka masing-masing, menciptakan game edukasi yang fungsional dan kreatif.">
+                  🔍 Perbesar Foto Dokumentasi
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Foto Mentoring Personal -->
+          <article class="doc-gallery-card">
+            <div class="doc-card-media doc-clickable-preview"
+                 data-full-img="assets/images/documentation/mentor-student-interaction.jpg"
+                 data-title="Pendampingan Mentor yang Ramah & Humanis"
+                 data-desc="Mentor Coding First mendampingi setiap anak secara sabar dan personal, memastikan setiap kebingungan terjawab dengan metode belajar yang menyenangkan."
+                 title="Klik untuk memperbesar foto">
+              <img src="assets/images/documentation/mentor-student-interaction.jpg" 
+                   alt="Dokumentasi Interaksi Guru dan Siswa Coding First Purwokerto" 
+                   class="doc-card-img" 
+                   loading="lazy"
+                   width="400"
+                   height="240">
+              <span class="doc-card-badge badge-cat-green">🤝 Pendampingan 1-on-1</span>
+              <div class="real-doc-zoom-hint">🔍 Klik untuk Zoom</div>
+            </div>
+            <div class="doc-card-body">
+              <h3>Interaksi Mentor Humanis & Sabar</h3>
+              <p>Mentor memastikan setiap siswa merasa aman bertanya, mengeksplorasi solusi mandiri, dan bertumbuh sesuai ritme kognitifnya.</p>
+              <div class="doc-card-action">
+                <button type="button" class="doc-zoom-btn" 
+                        data-full-img="assets/images/documentation/mentor-student-interaction.jpg"
+                        data-title="Pendampingan Mentor yang Ramah & Humanis"
+                        data-desc="Mentor Coding First mendampingi setiap anak secara sabar dan personal, memastikan setiap kebingungan terjawab dengan metode belajar yang menyenangkan.">
+                  🔍 Perbesar Foto Dokumentasi
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Foto Bootcamp Selebgram Cilik -->
+          <article class="doc-gallery-card">
+            <div class="doc-card-media doc-clickable-preview"
+                 data-full-img="assets/images/documentation/bootcamp-selebgram-cilik.jpg"
+                 data-title="Wisuda Bootcamp Selebgram Cilik & Sertifikasi"
+                 data-desc="Kebanggaan peserta bootcamp saat menerima sertifikat kelulusan resmi Coding First setelah menyelesaikan serangkaian proyek kreatif dan presentasi."
+                 title="Klik untuk memperbesar foto">
+              <img src="assets/images/documentation/bootcamp-selebgram-cilik.jpg" 
+                   alt="Dokumentasi Wisuda Bootcamp Selebgram Cilik Coding First Purwokerto" 
+                   class="doc-card-img" 
+                   loading="lazy"
+                   width="400"
+                   height="240">
+              <span class="doc-card-badge badge-cat-orange">🏆 Bootcamp & Event</span>
+              <div class="real-doc-zoom-hint">🔍 Klik untuk Zoom</div>
+            </div>
+            <div class="doc-card-body">
+              <h3>Bootcamp Selebgram Cilik & Sertifikasi</h3>
+              <p>Momen membanggakan penyerahan sertifikat resmi portofolio setelah anak-anak menyelesaikan pelatihan intensif dan presentasi karya.</p>
+              <div class="doc-card-action">
+                <button type="button" class="doc-zoom-btn" 
+                        data-full-img="assets/images/documentation/bootcamp-selebgram-cilik.jpg"
+                        data-title="Wisuda Bootcamp Selebgram Cilik & Sertifikasi"
+                        data-desc="Kebanggaan peserta bootcamp saat menerima sertifikat kelulusan resmi Coding First setelah menyelesaikan serangkaian proyek kreatif dan presentasi.">
+                  🔍 Perbesar Foto Dokumentasi
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Foto Kolaborasi & Showcase Siswa -->
+          <article class="doc-gallery-card">
+            <div class="doc-card-media doc-clickable-preview"
+                 data-full-img="assets/images/documentation/creative-students-showcase.jpg"
+                 data-title="Kolaborasi Tim & Showcase Karya Siswa"
+                 data-desc="Anak-anak belajar bekerja dalam kelompok, berdiskusi, merayakan karya teknologi bersama teman, dan mengasah keterampilan masa depan."
+                 title="Klik untuk memperbesar foto">
+              <img src="assets/images/documentation/creative-students-showcase.jpg" 
+                   alt="Dokumentasi Kolaborasi dan Showcase Karya Siswa Coding First" 
+                   class="doc-card-img" 
+                   loading="lazy"
+                   width="400"
+                   height="240">
+              <span class="doc-card-badge badge-cat-amber">🚀 Kolaborasi Tim</span>
+              <div class="real-doc-zoom-hint">🔍 Klik untuk Zoom</div>
+            </div>
+            <div class="doc-card-body">
+              <h3>Showcase & Kolaborasi Karya Digital</h3>
+              <p>Mengasah keterampilan komunikasi publik, kerja sama tim, dan kepuasan menciptakan inovasi teknologi yang nyata.</p>
+              <div class="doc-card-action">
+                <button type="button" class="doc-zoom-btn" 
+                        data-full-img="assets/images/documentation/creative-students-showcase.jpg"
+                        data-title="Kolaborasi Tim & Showcase Karya Siswa"
+                        data-desc="Anak-anak belajar bekerja dalam kelompok, berdiskusi, merayakan karya teknologi bersama teman, dan mengasah keterampilan masa depan.">
+                  🔍 Perbesar Foto Dokumentasi
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Trust & Activity Metrics Strip -->
+        <div class="doc-trust-bar">
+          <div class="doc-trust-item">
+            <div class="doc-trust-icon">💻</div>
+            <div>
+              <strong>100% Praktik Langsung</strong>
+              <span>Hands-on di depan komputer sejak hari pertama</span>
+            </div>
+          </div>
+          <div class="doc-trust-item">
+            <div class="doc-trust-icon">👥</div>
+            <div>
+              <strong>Rasio 1:4 – 1:6</strong>
+              <span>Perhatian maksimal bagi setiap perkembangan anak</span>
+            </div>
+          </div>
+          <div class="doc-trust-item">
+            <div class="doc-trust-icon">🚀</div>
+            <div>
+              <strong>500+ Karya & Proyek</strong>
+              <span>Game, robotik, dan animasi ciptaan siswa</span>
+            </div>
+          </div>
+          <div class="doc-trust-item">
+            <div class="doc-trust-icon">📜</div>
+            <div>
+              <strong>Sertifikat Portofolio</strong>
+              <span>Bukti capaian resmi untuk masa depan anak</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick CTA ke Free Trial -->
+        <div class="pricing-guarantee-strip text-center" style="margin-top: 36px;">
+          <p>
+            ✨ <strong>Ingin anak Anda merasakan serunya belajar teknologi seperti foto-foto di atas?</strong> 
+            Daftarkan sesi Free Trial 100% gratis sekarang! 
+            <a href="#trial" class="btn btn-primary btn-sm" style="margin-left: 12px;">Coba Kelas Gratis &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         BAGIAN 8: Kolaborasi dan Kemitraan (08)
          ========================================================================== -->
     <section id="kemitraan" class="section partnership-section">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag tag-orange">07 • Kolaborasi & Kemitraan</span>
+          <span class="section-tag tag-orange">08 • Kolaborasi & Kemitraan</span>
           <h2 class="section-heading">Tumbuh Bersama Ekosistem Kemitraan</h2>
           <p class="section-desc">Kami bermitra secara erat dengan sekolah, perusahaan, pemerintah, dan komunitas untuk memperluas akses pendidikan masa depan.</p>
         </div>
@@ -1584,14 +1924,14 @@
     </section>
 
     <!-- ==========================================================================
-         BAGIAN 9: Komitmen dan Kontak (08)
+         BAGIAN 10: Komitmen dan Kontak Resmi (10)
          ========================================================================== -->
     <section id="kontak" class="section contact-section">
       <div class="container">
         <div class="contact-layout">
           <!-- Info Alamat & Kontak Resmi -->
           <div class="contact-details">
-            <span class="section-tag tag-emerald">08 • Komitmen & Kontak</span>
+            <span class="section-tag tag-emerald">10 • Komitmen & Kontak</span>
             <h2 class="section-heading">Kunjungi Studio Kami di Purwokerto</h2>
             <p class="contact-lead">
               Pintu Coding First Purwokerto selalu terbuka bagi anak-anak dan orang tua. Mari bersama mempersiapkan masa depan digital yang cerah.
@@ -1683,6 +2023,32 @@
         </div>
       </div>
     </section>
+
+    <!-- ==========================================================================
+         LIGHTBOX MODAL DOKUMENTASI KEGIATAN & HASIL KARYA SISWA
+         ========================================================================== -->
+    <div id="docLightboxModal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-content">
+        <button type="button" id="lightboxClose" class="lightbox-close-btn" aria-label="Tutup Tampilan Foto">&times;</button>
+        <div class="lightbox-img-wrap">
+          <img id="lightboxImg" src="" alt="Dokumentasi Kegiatan Coding First Purwokerto" loading="lazy">
+        </div>
+        <div class="lightbox-info">
+          <h3 id="lightboxTitle">Dokumentasi Resmi Kegiatan Coding First Purwokerto</h3>
+          <p id="lightboxDesc">Aktivitas belajar nyata siswa kelas coding, robotik, dan bootcamp intensif.</p>
+          <div class="lightbox-actions">
+            <a href="#trial" class="btn btn-primary btn-sm" onclick="document.getElementById('lightboxClose').click();">Daftar Free Trial Kelas Ini &rarr;</a>
+            <a href="https://wa.me/6287769678988?text=Halo%20Admin%20Coding%20First%20Purwokerto,%20saya%20tertarik%20dengan%20kegiatan%20di%20galeri%20dokumentasi%20website." 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="btn btn-wa-outline btn-sm">
+              Tanya Admin via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ==========================================================================
@@ -1763,6 +2129,7 @@
             <li><a href="#pendekatan">5 Tahap Alur Belajar</a></li>
             <li><a href="#layanan">8 Bentuk Layanan</a></li>
             <li><a href="#keunggulan">Keunggulan & Outcomes</a></li>
+            <li><a href="#dokumentasi">Galeri & Dokumentasi Nyata</a></li>
             <li><a href="#kemitraan">Alur Kemitraan Sekolah</a></li>
           </ul>
         </div>
@@ -1788,6 +2155,8 @@
           <a href="#profil">Profil</a>
           <span>•</span>
           <a href="#program">Program & Harga</a>
+          <span>•</span>
+          <a href="#dokumentasi">Dokumentasi</a>
           <span>•</span>
           <a href="#kontak">Kontak</a>
         </div>

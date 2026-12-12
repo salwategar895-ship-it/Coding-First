@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin CMS Dashboard - Coding First Purwokerto</title>
+  <link rel="icon" type="image/png" href="/assets/images/logo-coding-first.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Auth Gate Splash (prevents flash of admin UI before verification) -->
+  <div id="authGateSplash" style="min-height:100vh;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:14px;">
+    Memverifikasi sesi administrator...
+  </div>
+
+  <!-- Protected Admin Shell -->
+  <div id="cmsShell" class="cms-shell hidden">
+    <aside id="cmsSidebar" class="cms-sidebar">
+      <div class="cms-sidebar-header">
+        <div class="cms-logo-box">
+          <img src="/assets/images/logo-coding-first.png" alt="Coding First">
+        </div>
+        <div class="cms-sidebar-title">Admin CMS Panel</div>
+      </div>
+
+      <nav class="cms-nav" id="cmsSidebarNav">
+        <button type="button" class="cms-nav-btn active" data-section="dashboard">📊 Dashboard</button>
+        <button type="button" class="cms-nav-btn" data-section="navbar">🧭 Navbar</button>
+        <button type="button" class="cms-nav-btn" data-section="hero">🏠 Hero / Homepage</button>
+        <button type="button" class="cms-nav-btn" data-section="programs">📚 Programs</button>
+        <button type="button" class="cms-nav-btn" data-section="pricing">💰 Pricing</button>
+        <button type="button" class="cms-nav-btn" data-section="about">🏫 About</button>
+        <button type="button" class="cms-nav-btn" data-section="vision">🎯 Vision &amp; Values</button>
+        <button type="button" class="cms-nav-btn" data-section="services">🛠️ Services</button>
+        <button type="button" class="cms-nav-btn" data-section="gallery">🖼️ Gallery</button>
+        <button type="button" class="cms-nav-btn" data-section="contact">📞 Contact Information</button>
+        <button type="button" class="cms-nav-btn" data-section="footer">🔻 Footer</button>
+        <button type="button" class="cms-nav-btn" data-section="settings">⚙️ Settings</button>
+      </nav>
+
+      <div class="cms-sidebar-footer">
+        <div class="cms-user-chip" id="adminEmailLabel">admin@codingfirst.id</div>
+        <button type="button" id="logoutBtn" class="cms-btn cms-btn-danger cms-btn-sm" style="width:100%;">
+          Keluar (Logout)
+        </button>
+      </div>
+    </aside>
+
+    <div class="cms-main">
+      <header class="cms-topbar">
+        <div class="cms-topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="cms-mobile-toggle" aria-label="Buka Menu">☰</button>
+          <h1 class="cms-page-title" id="cmsPageTitle">Dashboard</h1>
+        </div>
+        <div class="cms-topbar-actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="cms-btn cms-btn-secondary cms-btn-sm">
+            🌐 Lihat Website Publik
+          </a>
+        </div>
+      </header>
+
+      <main class="cms-content" id="cmsContentArea"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Edit / Create Modal -->
+  <div id="cmsFormModal" class="cms-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="cms-modal">
+      <div class="cms-card-header">
+        <h2 id="cmsFormModalTitle">Edit Item</h2>
+        <button type="button" id="cmsFormModalClose" class="cms-btn cms-btn-secondary cms-btn-sm">&times;</button>
+      </div>
+      <div id="cmsFormModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Destructive Actions -->
+  <div id="cmsConfirmModal" class="cms-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="cms-modal cms-modal-sm">
+      <h2 style="font-family:Poppins,sans-serif;font-size:18px;color:#102D59;margin-bottom:10px;">Konfirmasi Hapus</h2>
+      <p id="cmsConfirmText" style="font-size:14px;color:#475569;">Are you sure you want to delete this item?</p>
+      <div class="cms-modal-footer">
+        <button type="button" id="cmsConfirmCancel" class="cms-btn cms-btn-secondary">Batal</button>
+        <button type="button" id="cmsConfirmOk" class="cms-btn cms-btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cmsToast" class="cms-toast hidden"></div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

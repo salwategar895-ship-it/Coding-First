@@ -2,18 +2,143 @@
  * ==========================================================================
  * CODING FIRST PURWOKERTO - OFFICIAL JAVASCRIPT
  * "Your Future Education" | "Learning Today, Creating Tomorrow"
- * Integrasi WhatsApp, Email, Navigasi Mobile, Filter Program & ScrollSpy
+ * Multi-Page Router (History API + Page Transitions), WhatsApp/Email Forms,
+ * Filter Program & Interaktivitas Maskot/Galeri
  * ==========================================================================
  */
 
+const ROUTE_DEFINITIONS = [
+  {
+    pageId: 'beranda',
+    path: '/',
+    aliases: ['/', '/index.html', '/beranda'],
+    hashes: ['#beranda'],
+    title: 'Coding First Purwokerto - Program Kursus & Rincian Harga | Coding, Robotik, Calistung, English'
+  },
+  {
+    pageId: 'profil',
+    path: '/profil',
+    aliases: ['/profil', '/profil-singkat'],
+    hashes: ['#profil'],
+    title: 'Profil Singkat - Coding First Purwokerto'
+  },
+  {
+    pageId: 'visi-misi',
+    path: '/visi-nilai',
+    aliases: ['/visi-nilai', '/visi-misi'],
+    hashes: ['#visi-misi'],
+    title: 'Visi, Misi & Nilai Utama - Coding First Purwokerto'
+  },
+  {
+    pageId: 'program',
+    path: '/program',
+    aliases: ['/program', '/program-harga'],
+    hashes: ['#program'],
+    title: 'Program Kursus & Rincian Harga - Coding First Purwokerto'
+  },
+  {
+    pageId: 'pendekatan',
+    path: '/pendekatan',
+    aliases: ['/pendekatan'],
+    hashes: ['#pendekatan'],
+    title: 'Pendekatan Pembelajaran - Coding First Purwokerto'
+  },
+  {
+    pageId: 'layanan',
+    path: '/layanan',
+    aliases: ['/layanan'],
+    hashes: ['#layanan'],
+    title: 'Bentuk Layanan - Coding First Purwokerto'
+  },
+  {
+    pageId: 'keunggulan',
+    path: '/keunggulan',
+    aliases: ['/keunggulan'],
+    hashes: ['#keunggulan'],
+    title: 'Mengapa Coding First? Keunggulan & Outcomes - Coding First Purwokerto'
+  },
+  {
+    pageId: 'dokumentasi',
+    path: '/dokumentasi',
+    aliases: ['/dokumentasi'],
+    hashes: ['#dokumentasi'],
+    title: 'Dokumentasi & Galeri Nyata - Coding First Purwokerto'
+  },
+  {
+    pageId: 'kemitraan',
+    path: '/kemitraan',
+    aliases: ['/kemitraan'],
+    hashes: ['#kemitraan'],
+    title: 'Kolaborasi & Kemitraan - Coding First Purwokerto'
+  },
+  {
+    pageId: 'trial',
+    path: '/trial',
+    aliases: ['/trial', '/free-trial', '/daftar-trial'],
+    hashes: ['#trial'],
+    title: 'Daftar Free Trial Gratis - Coding First Purwokerto'
+  },
+  {
+    pageId: 'kontak',
+    path: '/kontak',
+    aliases: ['/kontak'],
+    hashes: ['#kontak'],
+    title: 'Komitmen & Kontak Resmi - Coding First Purwokerto'
+  }
+];
+
+function resolveRouteTarget(rawHref) {
+  if (!rawHref) return null;
+  const trimmed = String(rawHref).trim();
+
+  // Abaikan skema eksternal, mailto, tel, atau javascript:
+  if (/^(mailto:|tel:|javascript:)/i.test(trimmed)) return null;
+
+  // Cek hash murni (#profil, #program, dll.)
+  if (trimmed.startsWith('#')) {
+    const hashLower = trimmed.toLowerCase();
+    return ROUTE_DEFINITIONS.find((r) => r.hashes.includes(hashLower)) || null;
+  }
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(trimmed, window.location.origin);
+  } catch (e) {
+    return null;
+  }
+
+  // Abaikan URL eksternal
+  if (parsedUrl.origin !== window.location.origin) return null;
+
+  // Jangan intercept rute panel Admin
+  if (/^\/admin(\/|$)/i.test(parsedUrl.pathname)) return null;
+
+  const cleanPath = (parsedUrl.pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+  const byPath = ROUTE_DEFINITIONS.find((r) => r.aliases.includes(cleanPath));
+  if (byPath) {
+    // Jika masuk lewat "/" beserta hash legacy seperti "/#program"
+    if (cleanPath === '/' && parsedUrl.hash) {
+      const hashRoute = ROUTE_DEFINITIONS.find((r) => r.hashes.includes(parsedUrl.hash.toLowerCase()));
+      if (hashRoute) return hashRoute;
+    }
+    return byPath;
+  }
+
+  return null;
+}
+
+window.resolveCodingFirstRoute = resolveRouteTarget;
+
 /**
  * Global helper: Dipanggil oleh tombol "Coba Free Trial Kelas Ini" pada setiap kartu program
- * Mengisi dropdown pilihan kursus secara otomatis dan scroll halus ke formulir pendaftaran
+ * Berpindah ke halaman /trial, mengisi dropdown pilihan kursus otomatis, & fokus input nama siswa
  */
 window.selectTrialProgram = function (programIdentifier) {
-  const selectElem = document.getElementById('programInterest');
-  const trialSection = document.getElementById('trial');
+  if (typeof window.navigateToPage === 'function') {
+    window.navigateToPage('/trial');
+  }
 
+  const selectElem = document.getElementById('programInterest');
   if (selectElem && programIdentifier) {
     const cleanId = String(programIdentifier).toLowerCase();
 
@@ -45,31 +170,41 @@ window.selectTrialProgram = function (programIdentifier) {
     }, 2400);
   }
 
-  if (trialSection) {
-    trialSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    const studentNameInput = document.getElementById('studentName');
-    if (studentNameInput) {
-      setTimeout(function () {
-        studentNameInput.focus();
-      }, 500);
-    }
+  const studentNameInput = document.getElementById('studentName');
+  if (studentNameInput) {
+    setTimeout(function () {
+      studentNameInput.focus();
+    }, 400);
   }
 };
 
-document.addEventListener('DOMContentLoaded', function () {
+function initCodingFirstPublicSite() {
   'use strict';
 
-  // Kontak Resmi Coding First Purwokerto
-  const ADMIN_WHATSAPP_NUMBER = '6287769678988'; // 0877-6967-8988
-  const ADMIN_EMAIL = 'codingfirst.id@gmail.com';
+  // Kontak Resmi Coding First Purwokerto (dapat diperbarui dinamis via Supabase CMS)
+  window.__CODING_FIRST_CONTACT__ = window.__CODING_FIRST_CONTACT__ || {
+    whatsapp: '6287769678988', // 0877-6967-8988
+    email: 'codingfirst.id@gmail.com'
+  };
+
+  function getAdminWhatsApp() {
+    return (window.__CODING_FIRST_CONTACT__ && window.__CODING_FIRST_CONTACT__.whatsapp) || '6287769678988';
+  }
+
+  function getAdminEmail() {
+    return (window.__CODING_FIRST_CONTACT__ && window.__CODING_FIRST_CONTACT__.email) || 'codingfirst.id@gmail.com';
+  }
 
   /* --------------------------------------------------------------------------
    * 1. Navigasi Mobile (Hamburger Toggle & Auto-Close)
    * ----------------------------------------------------------------------- */
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
-  const navLinks = document.querySelectorAll('.nav-link');
   const navbar = document.getElementById('navbar');
+
+  function getNavLinks() {
+    return document.querySelectorAll('.nav-link');
+  }
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function () {
@@ -78,15 +213,15 @@ document.addEventListener('DOMContentLoaded', function () {
       navMenu.classList.toggle('active');
     });
 
-    navLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
+    navMenu.addEventListener('click', function (event) {
+      if (event.target.closest('.nav-link')) {
         navMenu.classList.remove('active');
         navToggle.setAttribute('aria-expanded', 'false');
-      });
+      }
     });
 
     document.addEventListener('click', function (event) {
-      if (!navbar.contains(event.target)) {
+      if (navbar && !navbar.contains(event.target)) {
         navMenu.classList.remove('active');
         navToggle.setAttribute('aria-expanded', 'false');
       }
@@ -97,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
    * 2. Sticky Navbar Shadow Effect on Scroll
    * ----------------------------------------------------------------------- */
   window.addEventListener('scroll', function () {
+    if (!navbar) return;
     if (window.scrollY > 30) {
       navbar.classList.add('scrolled');
     } else {
@@ -105,55 +241,163 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* --------------------------------------------------------------------------
-   * 3. ScrollSpy Navigasi Aktif
+   * 3. Multi-Page Router (History API, Transisi Halaman & Active Navigation)
    * ----------------------------------------------------------------------- */
-  const sections = document.querySelectorAll('section[id]');
+  let currentActiveRoute = null;
 
-  function highlightNavOnScroll() {
-    const scrollPosition = window.pageYOffset + 130;
+  function syncActiveNavState(routeObj) {
+    const activeRoute = routeObj || currentActiveRoute || resolveRouteTarget(window.location.pathname + window.location.hash) || ROUTE_DEFINITIONS[0];
+    const allNavLinks = document.querySelectorAll('.nav-link, .footer-legal a');
 
-    sections.forEach(function (section) {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const sectionId = section.getAttribute('id');
-      const matchingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-
-      if (matchingLink) {
-        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-          navLinks.forEach((link) => link.classList.remove('active'));
-          matchingLink.classList.add('active');
-        }
+    allNavLinks.forEach(function (link) {
+      const targetHref = link.getAttribute('data-route') || link.getAttribute('href');
+      const linkRoute = resolveRouteTarget(targetHref);
+      if (linkRoute && linkRoute.pageId === activeRoute.pageId) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
       }
     });
   }
 
-  window.addEventListener('scroll', highlightNavOnScroll);
+  function activatePage(rawTarget, options) {
+    const opts = options || {};
+    const resolved = resolveRouteTarget(rawTarget) || ROUTE_DEFINITIONS[0];
+    const sections = document.querySelectorAll('main > section[data-page]');
+    const targetSection = document.querySelector(`main > section[data-page="${resolved.pageId}"]`);
+
+    if (!targetSection) return;
+
+    const isSamePage = currentActiveRoute && currentActiveRoute.pageId === resolved.pageId;
+    currentActiveRoute = resolved;
+
+    if (!opts.skipHistory) {
+      const currentClean = (window.location.pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+      if (opts.replace) {
+        if (currentClean !== resolved.path || window.location.hash) {
+          window.history.replaceState({ pageId: resolved.pageId }, resolved.title, resolved.path);
+        }
+      } else if (currentClean !== resolved.path) {
+        window.history.pushState({ pageId: resolved.pageId }, resolved.title, resolved.path);
+      }
+    }
+
+    document.documentElement.classList.add('js-multipage');
+    document.documentElement.setAttribute('data-active-page', resolved.pageId);
+
+    // Re-trigger smooth entrance transition when changing pages
+    if (!isSamePage || opts.forceAnimate) {
+      sections.forEach(function (sec) {
+        sec.classList.remove('page-active');
+      });
+      void targetSection.offsetWidth;
+      targetSection.classList.add('page-active');
+    }
+
+    // Perbarui judul tab browser sesuai halaman aktif
+    if (resolved.pageId === 'beranda' && window.__CMS_SITE_TITLE__) {
+      document.title = window.__CMS_SITE_TITLE__;
+    } else {
+      document.title = resolved.title;
+    }
+
+    syncActiveNavState(resolved);
+
+    // Tutup menu mobile setelah berpindah halaman
+    if (navMenu && navToggle) {
+      navMenu.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (!opts.skipScroll) {
+      window.scrollTo({
+        top: 0,
+        behavior: opts.instant ? 'auto' : 'smooth'
+      });
+    }
+  }
+
+  window.navigateToPage = function (targetHref, options) {
+    activatePage(targetHref, options);
+  };
+
+  window.getCurrentPageRoute = function () {
+    return currentActiveRoute || resolveRouteTarget(window.location.pathname + window.location.hash) || ROUTE_DEFINITIONS[0];
+  };
+
+  // Delegasi klik seluruh link navigasi & CTA internal antar-halaman
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const anchor = event.target.closest('a[href]');
+    if (!anchor) return;
+    if (anchor.getAttribute('target') === '_blank' || anchor.hasAttribute('download')) return;
+
+    // Biarkan selectTrialProgram menangani navigasi + preselect dropdown jika ada
+    const inlineOnclick = anchor.getAttribute('onclick') || '';
+    if (inlineOnclick.includes('selectTrialProgram')) return;
+
+    const rawHref = anchor.getAttribute('href');
+    const targetRoute = resolveRouteTarget(rawHref);
+    if (!targetRoute) return;
+
+    event.preventDefault();
+    activatePage(targetRoute.path, { instant: false });
+  });
+
+  // Tangani tombol Back/Forward browser
+  window.addEventListener('popstate', function () {
+    const target = window.location.pathname + window.location.hash;
+    activatePage(target, { skipHistory: true, instant: true });
+  });
+
+  // Tangani perubahan hash manual jika pengguna mengetik #profil di URL bar
+  window.addEventListener('hashchange', function () {
+    if (window.location.hash) {
+      const hashRoute = resolveRouteTarget(window.location.hash);
+      if (hashRoute) {
+        activatePage(hashRoute.path, { replace: true, instant: false });
+      }
+    }
+  });
+
+  // Inisialisasi halaman aktif berdasarkan URL saat pertama kali dibuka / di-refresh
+  activatePage(window.location.pathname + window.location.hash, {
+    replace: true,
+    skipScroll: true,
+    forceAnimate: true
+  });
 
   /* --------------------------------------------------------------------------
    * 4. Filter Kategori Program Kursus (Semua, Teknologi, Bahasa, Calistung)
    * ----------------------------------------------------------------------- */
-  const progFilterBtns = document.querySelectorAll('.prog-filter-btn');
-  const courseCards = document.querySelectorAll('.course-card');
+  const progFilterContainer = document.querySelector('.program-category-filter');
 
-  if (progFilterBtns.length > 0 && courseCards.length > 0) {
-    progFilterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const category = btn.getAttribute('data-category');
+  function applyProgramFilter(category) {
+    const courseCards = document.querySelectorAll('.course-card');
+    courseCards.forEach(function (card) {
+      const cardCategory = card.getAttribute('data-category');
+      if (category === 'all' || cardCategory === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
 
-        progFilterBtns.forEach(function (b) {
-          b.classList.remove('active');
-        });
-        btn.classList.add('active');
-
-        courseCards.forEach(function (card) {
-          const cardCategory = card.getAttribute('data-category');
-          if (category === 'all' || cardCategory === category) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+  if (progFilterContainer) {
+    progFilterContainer.addEventListener('click', function (event) {
+      const btn = event.target.closest('.prog-filter-btn');
+      if (!btn) return;
+      const category = btn.getAttribute('data-category');
+      document.querySelectorAll('.prog-filter-btn').forEach(function (b) {
+        b.classList.remove('active');
       });
+      btn.classList.add('active');
+      applyProgramFilter(category);
     });
   }
 
@@ -253,7 +497,7 @@ Halo Admin Coding First Purwokerto, saya ingin mendaftarkan putra/putri saya unt
 Mohon konfirmasi jadwal dan ketersediaan slot kelas terdekat. Terima kasih!`;
 
       const encodedMessage = encodeURIComponent(waMessage);
-      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+      const waUrl = `https://wa.me/${getAdminWhatsApp()}?text=${encodedMessage}`;
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 
@@ -298,7 +542,7 @@ Salam hangat,
 ${data.parentName}`
       );
 
-      const mailtoUrl = `mailto:${ADMIN_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
+      const mailtoUrl = `mailto:${getAdminEmail()}?subject=${emailSubject}&body=${emailBody}`;
       window.location.href = mailtoUrl;
 
       if (trialAlertValidation) {
@@ -334,7 +578,7 @@ ${data.parentName}`
 - *Isi Pesan / Kolaborasi:*
 ${message}`;
 
-      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+      const waUrl = `https://wa.me/${getAdminWhatsApp()}?text=${encodeURIComponent(waText)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 
       if (generalContactSuccess) {
@@ -404,31 +648,33 @@ ${message}`;
   }
 
   /* --------------------------------------------------------------------------
-   * 9. LIGHTBOX MODAL DOKUMENTASI KEGIATAN KELAS & BOOTCAMP
+   * 9. LIGHTBOX MODAL DOKUMENTASI KEGIATAN KELAS & BOOTCAMP (Event Delegation)
    * -------------------------------------------------------------------------- */
   const lightboxModal = document.getElementById('docLightboxModal');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxDesc = document.getElementById('lightboxDesc');
   const lightboxClose = document.getElementById('lightboxClose');
-  const docZoomButtons = document.querySelectorAll('.doc-zoom-btn, .doc-clickable-preview');
 
   if (lightboxModal && lightboxImg) {
-    docZoomButtons.forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        const fullSrc = btn.getAttribute('data-full-img') || btn.querySelector('img')?.getAttribute('src');
-        const title = btn.getAttribute('data-title') || 'Dokumentasi Resmi Coding First Purwokerto';
-        const desc = btn.getAttribute('data-desc') || 'Aktivitas belajar nyata siswa kelas coding, robotik, dan bootcamp intensif.';
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.doc-zoom-btn, .doc-clickable-preview');
+      if (!btn) return;
+      e.preventDefault();
+      let fullSrc = btn.getAttribute('data-full-img') || btn.querySelector('img')?.getAttribute('src');
+      if (fullSrc && fullSrc.startsWith('assets/')) {
+        fullSrc = '/' + fullSrc;
+      }
+      const title = btn.getAttribute('data-title') || 'Dokumentasi Resmi Coding First Purwokerto';
+      const desc = btn.getAttribute('data-desc') || 'Aktivitas belajar nyata siswa kelas coding, robotik, dan bootcamp intensif.';
 
-        if (fullSrc) {
-          lightboxImg.src = fullSrc;
-          if (lightboxTitle) lightboxTitle.textContent = title;
-          if (lightboxDesc) lightboxDesc.textContent = desc;
-          lightboxModal.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
-        }
-      });
+      if (fullSrc) {
+        lightboxImg.src = fullSrc;
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        if (lightboxDesc) lightboxDesc.textContent = desc;
+        lightboxModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
     });
 
     function closeLightbox() {
@@ -451,4 +697,18 @@ ${message}`;
     });
   }
 
-});
+  // Global hook for dynamic CMS updates
+  window.refreshPublicInteractions = function () {
+    syncActiveNavState(window.getCurrentPageRoute());
+    const activeFilterBtn = document.querySelector('.prog-filter-btn.active');
+    if (activeFilterBtn) {
+      applyProgramFilter(activeFilterBtn.getAttribute('data-category') || 'all');
+    }
+  };
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCodingFirstPublicSite);
+} else {
+  initCodingFirstPublicSite();
+}

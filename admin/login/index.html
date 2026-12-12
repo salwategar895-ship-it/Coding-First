@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login - Coding First Purwokerto CMS</title>
+  <link rel="icon" type="image/png" href="/assets/images/logo-coding-first.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-brand">
+      <img src="/assets/images/logo-coding-first.png" alt="Logo Coding First Purwokerto">
+      <span class="login-brand-badge">Admin CMS</span>
+    </div>
+
+    <h1>Masuk ke Admin Dashboard</h1>
+    <p class="login-subtitle">Kelola konten resmi Coding First Purwokerto secara aman melalui Supabase Auth.</p>
+
+    <div id="loginAlert" class="cms-alert hidden" role="alert"></div>
+
+    <form id="adminLoginForm">
+      <div class="cms-field">
+        <label for="loginEmail">Email Administrator</label>
+        <input type="email" id="loginEmail" class="cms-input" placeholder="admin@codingfirst.id" required autocomplete="email">
+      </div>
+
+      <div class="cms-field">
+        <label for="loginPassword">Kata Sandi</label>
+        <input type="password" id="loginPassword" class="cms-input" placeholder="Masukkan kata sandi" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" id="loginSubmitBtn" class="cms-btn cms-btn-primary" style="width: 100%; padding: 11px 16px; margin-top: 6px;">
+        Masuk ke Dashboard
+      </button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center;">
+      <a href="/" style="font-size: 13px; color: #64748B; text-decoration: none;">&larr; Kembali ke Website Publik</a>
+    </div>
+  </main>
+
+  <script type="module" src="/admin/login/login.js"></script>
+</body>
+</html>

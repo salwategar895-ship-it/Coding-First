@@ -1,0 +1,19 @@
+{
+  "name": "coding-first-purwokerto",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coding First Purwokerto Official Website & Supabase Admin CMS",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync-env": "node scripts/sync-env.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}

@@ -110,16 +110,72 @@ function renderNavbar(items) {
   const currentRoute = typeof window.getCurrentPageRoute === 'function' ? window.getCurrentPageRoute() : null;
   const activePageId = currentRoute ? currentRoute.pageId : 'beranda';
 
-  navList.innerHTML = items
-    .map((item) => {
-      const href = normalizeRouteHref(item.href, '/');
-      const resolved = typeof window.resolveCodingFirstRoute === 'function' ? window.resolveCodingFirstRoute(href) : null;
-      const isActive = resolved ? resolved.pageId === activePageId : href === (currentRoute ? currentRoute.path : '/');
-      const activeClass = isActive ? ' active' : '';
-      const ariaCurrent = isActive ? ' aria-current="page"' : '';
-      return `<li><a href="${escapeHtml(href)}" data-route="${escapeHtml(href)}" class="nav-link${activeClass}"${ariaCurrent}>${escapeHtml(cleanSectionTag(item.label))}</a></li>`;
-    })
-    .join('');
+  const buildLinkHtml = (item) => {
+    const href = normalizeRouteHref(item.href, '/');
+    const resolved = typeof window.resolveCodingFirstRoute === 'function' ? window.resolveCodingFirstRoute(href) : null;
+    const isActive = resolved ? resolved.pageId === activePageId : href === (currentRoute ? currentRoute.path : '/');
+    const activeClass = isActive ? ' active' : '';
+    const ariaCurrent = isActive ? ' aria-current="page"' : '';
+    return {
+      isActive,
+      html: `<li><a href="${escapeHtml(href)}" data-route="${escapeHtml(href)}" class="nav-link${activeClass}"${ariaCurrent}>${escapeHtml(cleanSectionTag(item.label))}</a></li>`
+    };
+  };
+
+  if (items.length <= 5) {
+    navList.innerHTML = items.map((item) => buildLinkHtml(item).html).join('');
+    return;
+  }
+
+  const ABOUT_PAGES = new Set(['profil', 'visi-misi', 'keunggulan', 'dokumentasi']);
+  const SERVICE_PAGES = new Set(['pendekatan', 'layanan', 'kemitraan']);
+
+  const aboutItems = [];
+  const serviceItems = [];
+  const topSlots = { beranda: null, program: null, kontak: null };
+  const extraItems = [];
+
+  items.forEach((item) => {
+    const href = normalizeRouteHref(item.href, '/');
+    const resolved = typeof window.resolveCodingFirstRoute === 'function' ? window.resolveCodingFirstRoute(href) : null;
+    const pageId = resolved ? resolved.pageId : '';
+
+    if (pageId === 'beranda' && !topSlots.beranda) {
+      topSlots.beranda = item;
+    } else if (pageId === 'program' && !topSlots.program) {
+      topSlots.program = item;
+    } else if (pageId === 'kontak' && !topSlots.kontak) {
+      topSlots.kontak = item;
+    } else if (ABOUT_PAGES.has(pageId)) {
+      aboutItems.push(item);
+    } else if (SERVICE_PAGES.has(pageId)) {
+      serviceItems.push(item);
+    } else {
+      extraItems.push(item);
+    }
+  });
+
+  const buildDropdownHtml = (label, groupItems) => {
+    if (!groupItems.length) return '';
+    const built = groupItems.map(buildLinkHtml);
+    const hasActive = built.some((b) => b.isActive);
+    return `<li class="nav-dropdown${hasActive ? ' has-active' : ''}">
+      <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+        <span>${escapeHtml(label)}</span>
+        <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <ul class="nav-dropdown-menu">${built.map((b) => b.html).join('')}</ul>
+    </li>`;
+  };
+
+  const parts = [];
+  if (topSlots.beranda) parts.push(buildLinkHtml(topSlots.beranda).html);
+  parts.push(buildDropdownHtml('Tentang Kami', aboutItems));
+  if (topSlots.program) parts.push(buildLinkHtml(topSlots.program).html);
+  parts.push(buildDropdownHtml('Layanan & Mitra', [...serviceItems, ...extraItems]));
+  if (topSlots.kontak) parts.push(buildLinkHtml(topSlots.kontak).html);
+
+  navList.innerHTML = parts.filter(Boolean).join('');
 }
 
 function renderHero(hero) {

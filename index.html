@@ -134,14 +134,30 @@
         <nav class="nav-menu" id="navMenu">
           <ul class="nav-links">
             <li><a href="/" data-route="/" class="nav-link active">Beranda</a></li>
-            <li><a href="/profil" data-route="/profil" class="nav-link">Profil</a></li>
-            <li><a href="/visi-nilai" data-route="/visi-nilai" class="nav-link">Visi & Nilai</a></li>
-            <li><a href="/program" data-route="/program" class="nav-link">Program & Harga</a></li>
-            <li><a href="/pendekatan" data-route="/pendekatan" class="nav-link">Pendekatan</a></li>
-            <li><a href="/layanan" data-route="/layanan" class="nav-link">Layanan</a></li>
-            <li><a href="/keunggulan" data-route="/keunggulan" class="nav-link">Keunggulan</a></li>
-            <li><a href="/dokumentasi" data-route="/dokumentasi" class="nav-link">Dokumentasi</a></li>
-            <li><a href="/kemitraan" data-route="/kemitraan" class="nav-link">Kemitraan</a></li>
+            <li class="nav-dropdown">
+              <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                <span>Tentang Kami</span>
+                <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <ul class="nav-dropdown-menu">
+                <li><a href="/profil" data-route="/profil" class="nav-link">Profil</a></li>
+                <li><a href="/visi-nilai" data-route="/visi-nilai" class="nav-link">Visi &amp; Nilai</a></li>
+                <li><a href="/keunggulan" data-route="/keunggulan" class="nav-link">Keunggulan</a></li>
+                <li><a href="/dokumentasi" data-route="/dokumentasi" class="nav-link">Dokumentasi</a></li>
+              </ul>
+            </li>
+            <li><a href="/program" data-route="/program" class="nav-link">Program &amp; Harga</a></li>
+            <li class="nav-dropdown">
+              <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                <span>Layanan &amp; Mitra</span>
+                <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <ul class="nav-dropdown-menu">
+                <li><a href="/pendekatan" data-route="/pendekatan" class="nav-link">Pendekatan</a></li>
+                <li><a href="/layanan" data-route="/layanan" class="nav-link">Layanan</a></li>
+                <li><a href="/kemitraan" data-route="/kemitraan" class="nav-link">Kemitraan</a></li>
+              </ul>
+            </li>
             <li><a href="/kontak" data-route="/kontak" class="nav-link">Kontak</a></li>
           </ul>
           <div class="nav-cta-group">

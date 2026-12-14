@@ -206,15 +206,38 @@ function initCodingFirstPublicSite() {
     return document.querySelectorAll('.nav-link');
   }
 
+  function closeAllDropdowns(exceptDropdown = null) {
+    document.querySelectorAll('.nav-dropdown.open').forEach(function (dd) {
+      if (dd !== exceptDropdown) {
+        dd.classList.remove('open');
+        const btn = dd.querySelector('.nav-dropdown-toggle');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function () {
       const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
       navToggle.setAttribute('aria-expanded', !isExpanded);
       navMenu.classList.toggle('active');
+      if (isExpanded) closeAllDropdowns();
     });
 
     navMenu.addEventListener('click', function (event) {
+      const dropdownBtn = event.target.closest('.nav-dropdown-toggle');
+      if (dropdownBtn) {
+        event.preventDefault();
+        const dropdown = dropdownBtn.closest('.nav-dropdown');
+        const willOpen = !dropdown.classList.contains('open');
+        closeAllDropdowns(willOpen ? dropdown : null);
+        dropdown.classList.toggle('open', willOpen);
+        dropdownBtn.setAttribute('aria-expanded', String(willOpen));
+        return;
+      }
+
       if (event.target.closest('.nav-link')) {
+        closeAllDropdowns();
         navMenu.classList.remove('active');
         navToggle.setAttribute('aria-expanded', 'false');
       }
@@ -222,8 +245,15 @@ function initCodingFirstPublicSite() {
 
     document.addEventListener('click', function (event) {
       if (navbar && !navbar.contains(event.target)) {
+        closeAllDropdowns();
         navMenu.classList.remove('active');
         navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        closeAllDropdowns();
       }
     });
   }
@@ -259,6 +289,10 @@ function initCodingFirstPublicSite() {
         link.classList.remove('active');
         link.removeAttribute('aria-current');
       }
+    });
+
+    document.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+      dd.classList.toggle('has-active', Boolean(dd.querySelector('.nav-link.active')));
     });
   }
 

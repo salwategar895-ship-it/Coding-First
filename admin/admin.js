@@ -23,10 +23,15 @@ const SECTION_TITLES = {
   pricing: 'Pricing & Biaya Kursus',
   about: 'About & 4 Pilar',
   vision: 'Vision, Mission & Core Values',
+  pendekatan: 'Pendekatan & 5 Tahap Alur Belajar',
   services: 'Services (Bentuk Layanan)',
+  keunggulan: 'Keunggulan & Outcomes',
   gallery: 'Gallery & Dokumentasi',
+  kemitraan: 'Kolaborasi & Kemitraan',
+  trial: 'Halaman & Form Free Trial',
   contact: 'Contact Information',
   footer: 'Footer',
+  theme: 'Tampilan, Warna & Logo Website',
   settings: 'Settings & Announcement Bar'
 };
 
@@ -1749,6 +1754,333 @@ async function renderSettingsSection() {
 }
 
 /* ============================================================================
+ * 12. PAGE SECTIONS (Pendekatan, Keunggulan, Kemitraan, Free Trial) & THEME
+ * ========================================================================== */
+async function fetchPageSection(id) {
+  const { data, error } = await supabase.from('page_sections').select('*').eq('id', id).maybeSingle();
+  if (error) showToast(error.message, 'error');
+  return data || { id, section_tag: '', heading: '', description: '', extra_json: {} };
+}
+
+async function savePageSection(id, payload) {
+  const { error } = await supabase.from('page_sections').upsert({ id, ...payload });
+  if (error) {
+    showToast(error.message, 'error');
+    return false;
+  }
+  showToast('Perubahan berhasil disimpan!');
+  return true;
+}
+
+async function renderPendekatanSection() {
+  const sec = await fetchPageSection('pendekatan');
+  const extra = sec.extra_json || {};
+  const steps = Array.isArray(extra.steps) ? extra.steps : [];
+
+  const stepsHtml = [0, 1, 2, 3, 4]
+    .map((idx) => {
+      const s = steps[idx] || { number: `0${idx + 1}`, title: '', subtitle: '', description: '', color: 'blue' };
+      return `
+        <div class="cms-card" style="background:#F8FAFC;margin-bottom:12px;">
+          <strong style="display:block;margin-bottom:10px;color:#102D59;">Tahap ${idx + 1}</strong>
+          <div class="cms-form-grid">
+            <div class="cms-field"><label>Nomor</label><input type="text" data-step-num="${idx}" value="${escapeHtml(s.number || `0${idx + 1}`)}"></div>
+            <div class="cms-field"><label>Judul Tahap</label><input type="text" data-step-title="${idx}" value="${escapeHtml(s.title || '')}"></div>
+            <div class="cms-field"><label>Subjudul</label><input type="text" data-step-sub="${idx}" value="${escapeHtml(s.subtitle || '')}"></div>
+            <div class="cms-field"><label>Warna Badge</label>
+              <select data-step-color="${idx}">
+                ${['blue', 'orange', 'emerald', 'amber'].map((c) => `<option value="${c}" ${s.color === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="cms-field full"><label>Deskripsi</label><textarea data-step-desc="${idx}" rows="2">${escapeHtml(s.description || '')}</textarea></div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  cmsContentArea.innerHTML = `
+    <form class="cms-card" id="pendekatanForm">
+      <div class="cms-card-header"><h2>Konten Pendekatan Belajar</h2></div>
+      <div class="cms-form-grid">
+        <div class="cms-field"><label>Tag Section</label><input type="text" id="pTag" value="${escapeHtml(sec.section_tag)}"></div>
+        <div class="cms-field"><label>Judul Workflow</label><input type="text" id="pWfTitle" value="${escapeHtml(extra.workflow_title || '')}"></div>
+        <div class="cms-field full"><label>Heading Utama</label><input type="text" id="pHeading" value="${escapeHtml(sec.heading)}"></div>
+        <div class="cms-field full"><label>Deskripsi Section</label><textarea id="pDesc">${escapeHtml(sec.description)}</textarea></div>
+      </div>
+      <div style="margin-top:16px;">${stepsHtml}</div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button type="submit" class="cms-btn cms-btn-primary">Simpan Pendekatan</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById('pendekatanForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const updatedSteps = [0, 1, 2, 3, 4].map((idx) => ({
+      number: document.querySelector(`[data-step-num="${idx}"]`).value.trim(),
+      title: document.querySelector(`[data-step-title="${idx}"]`).value.trim(),
+      subtitle: document.querySelector(`[data-step-sub="${idx}"]`).value.trim(),
+      color: document.querySelector(`[data-step-color="${idx}"]`).value,
+      description: document.querySelector(`[data-step-desc="${idx}"]`).value.trim()
+    }));
+    await savePageSection('pendekatan', {
+      section_tag: document.getElementById('pTag').value.trim(),
+      heading: document.getElementById('pHeading').value.trim(),
+      description: document.getElementById('pDesc').value.trim(),
+      extra_json: { workflow_title: document.getElementById('pWfTitle').value.trim(), steps: updatedSteps }
+    });
+  });
+}
+
+async function renderKeunggulanSection() {
+  const sec = await fetchPageSection('keunggulan');
+  const extra = sec.extra_json || {};
+  const strengths = Array.isArray(extra.strengths) ? extra.strengths : [];
+
+  const itemsHtml = [0, 1, 2, 3, 4, 5]
+    .map((idx) => {
+      const item = strengths[idx] || { title: '', description: '' };
+      return `
+        <div class="cms-card" style="background:#F8FAFC;margin-bottom:10px;">
+          <strong style="display:block;margin-bottom:8px;color:#102D59;">Keunggulan #${idx + 1}</strong>
+          <div class="cms-form-grid">
+            <div class="cms-field full"><label>Judul</label><input type="text" data-str-title="${idx}" value="${escapeHtml(item.title || '')}"></div>
+            <div class="cms-field full"><label>Deskripsi</label><textarea data-str-desc="${idx}" rows="2">${escapeHtml(item.description || '')}</textarea></div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  cmsContentArea.innerHTML = `
+    <form class="cms-card" id="keunggulanForm">
+      <div class="cms-card-header"><h2>Konten Keunggulan &amp; Outcomes</h2></div>
+      <div class="cms-form-grid">
+        <div class="cms-field"><label>Tag Section</label><input type="text" id="kTag" value="${escapeHtml(sec.section_tag)}"></div>
+        <div class="cms-field"><label>Sub-heading Daftar</label><input type="text" id="kSubHead" value="${escapeHtml(extra.strengths_heading || '')}"></div>
+        <div class="cms-field full"><label>Heading Utama</label><input type="text" id="kHeading" value="${escapeHtml(sec.heading)}"></div>
+        <div class="cms-field full"><label>Deskripsi Section</label><textarea id="kDesc">${escapeHtml(sec.description)}</textarea></div>
+      </div>
+      <div style="margin-top:16px;">${itemsHtml}</div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button type="submit" class="cms-btn cms-btn-primary">Simpan Keunggulan</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById('keunggulanForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const updatedStrengths = [0, 1, 2, 3, 4, 5].map((idx) => ({
+      title: document.querySelector(`[data-str-title="${idx}"]`).value.trim(),
+      description: document.querySelector(`[data-str-desc="${idx}"]`).value.trim()
+    }));
+    await savePageSection('keunggulan', {
+      section_tag: document.getElementById('kTag').value.trim(),
+      heading: document.getElementById('kHeading').value.trim(),
+      description: document.getElementById('kDesc').value.trim(),
+      extra_json: { strengths_heading: document.getElementById('kSubHead').value.trim(), strengths: updatedStrengths }
+    });
+  });
+}
+
+async function renderKemitraanSection() {
+  const sec = await fetchPageSection('kemitraan');
+  const extra = sec.extra_json || {};
+  const categories = Array.isArray(extra.categories) ? extra.categories : [];
+  const steps = Array.isArray(extra.steps) ? extra.steps : [];
+
+  const catHtml = [0, 1, 2, 3, 4, 5]
+    .map((idx) => {
+      const c = categories[idx] || { icon: '🤝', title: '', description: '' };
+      return `
+        <div class="cms-card" style="background:#F8FAFC;margin-bottom:10px;">
+          <strong style="display:block;margin-bottom:8px;color:#102D59;">Kategori Mitra #${idx + 1}</strong>
+          <div class="cms-form-grid">
+            <div class="cms-field"><label>Icon / Emoji</label><input type="text" data-cat-icon="${idx}" value="${escapeHtml(c.icon || '')}"></div>
+            <div class="cms-field"><label>Judul Kategori</label><input type="text" data-cat-title="${idx}" value="${escapeHtml(c.title || '')}"></div>
+            <div class="cms-field full"><label>Deskripsi</label><textarea data-cat-desc="${idx}" rows="2">${escapeHtml(c.description || '')}</textarea></div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  const wfHtml = [0, 1, 2, 3, 4]
+    .map((idx) => {
+      const s = steps[idx] || { badge: `Langkah ${idx + 1}`, title: '', description: '' };
+      return `
+        <div class="cms-card" style="background:#F8FAFC;margin-bottom:10px;">
+          <div class="cms-form-grid">
+            <div class="cms-field"><label>Badge</label><input type="text" data-pw-badge="${idx}" value="${escapeHtml(s.badge || '')}"></div>
+            <div class="cms-field"><label>Judul Langkah</label><input type="text" data-pw-title="${idx}" value="${escapeHtml(s.title || '')}"></div>
+            <div class="cms-field full"><label>Deskripsi</label><textarea data-pw-desc="${idx}" rows="2">${escapeHtml(s.description || '')}</textarea></div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  cmsContentArea.innerHTML = `
+    <form class="cms-card" id="kemitraanForm">
+      <div class="cms-card-header"><h2>Konten Kolaborasi &amp; Kemitraan</h2></div>
+      <div class="cms-form-grid">
+        <div class="cms-field"><label>Tag Section</label><input type="text" id="kmTag" value="${escapeHtml(sec.section_tag)}"></div>
+        <div class="cms-field"><label>Judul Alur Kemitraan</label><input type="text" id="kmWfTitle" value="${escapeHtml(extra.workflow_title || '')}"></div>
+        <div class="cms-field full"><label>Heading Utama</label><input type="text" id="kmHeading" value="${escapeHtml(sec.heading)}"></div>
+        <div class="cms-field full"><label>Deskripsi Section</label><textarea id="kmDesc">${escapeHtml(sec.description)}</textarea></div>
+        <div class="cms-field"><label>Label Tombol CTA</label><input type="text" id="kmCtaLabel" value="${escapeHtml(extra.cta_label || '')}"></div>
+        <div class="cms-field"><label>Pesan WhatsApp Kemitraan</label><input type="text" id="kmCtaMsg" value="${escapeHtml(extra.cta_message || '')}"></div>
+      </div>
+      <h3 style="margin:18px 0 10px;font-size:15px;color:#102D59;">6 Kategori Mitra</h3>
+      ${catHtml}
+      <h3 style="margin:18px 0 10px;font-size:15px;color:#102D59;">5 Langkah Alur Kemitraan</h3>
+      ${wfHtml}
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button type="submit" class="cms-btn cms-btn-primary">Simpan Kemitraan</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById('kemitraanForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const updatedCats = [0, 1, 2, 3, 4, 5].map((idx) => ({
+      icon: document.querySelector(`[data-cat-icon="${idx}"]`).value.trim(),
+      title: document.querySelector(`[data-cat-title="${idx}"]`).value.trim(),
+      description: document.querySelector(`[data-cat-desc="${idx}"]`).value.trim()
+    }));
+    const updatedSteps = [0, 1, 2, 3, 4].map((idx) => ({
+      badge: document.querySelector(`[data-pw-badge="${idx}"]`).value.trim(),
+      title: document.querySelector(`[data-pw-title="${idx}"]`).value.trim(),
+      description: document.querySelector(`[data-pw-desc="${idx}"]`).value.trim()
+    }));
+    await savePageSection('kemitraan', {
+      section_tag: document.getElementById('kmTag').value.trim(),
+      heading: document.getElementById('kmHeading').value.trim(),
+      description: document.getElementById('kmDesc').value.trim(),
+      extra_json: {
+        workflow_title: document.getElementById('kmWfTitle').value.trim(),
+        cta_label: document.getElementById('kmCtaLabel').value.trim(),
+        cta_message: document.getElementById('kmCtaMsg').value.trim(),
+        categories: updatedCats,
+        steps: updatedSteps
+      }
+    });
+  });
+}
+
+async function renderTrialSection() {
+  const sec = await fetchPageSection('trial');
+  const extra = sec.extra_json || {};
+  const benefits = Array.isArray(extra.benefits) ? extra.benefits : [];
+
+  const benHtml = [0, 1, 2]
+    .map((idx) => {
+      const b = benefits[idx] || { icon: '🎯', icon_class: 'icon-blue', title: '', description: '' };
+      return `
+        <div class="cms-card" style="background:#F8FAFC;margin-bottom:10px;">
+          <strong style="display:block;margin-bottom:8px;color:#102D59;">Keuntungan Free Trial #${idx + 1}</strong>
+          <div class="cms-form-grid">
+            <div class="cms-field"><label>Icon / Emoji</label><input type="text" data-tb-icon="${idx}" value="${escapeHtml(b.icon || '')}"></div>
+            <div class="cms-field"><label>Judul</label><input type="text" data-tb-title="${idx}" value="${escapeHtml(b.title || '')}"></div>
+            <div class="cms-field full"><label>Deskripsi</label><textarea data-tb-desc="${idx}" rows="2">${escapeHtml(b.description || '')}</textarea></div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  cmsContentArea.innerHTML = `
+    <form class="cms-card" id="trialForm">
+      <div class="cms-card-header"><h2>Konten Halaman Free Trial</h2></div>
+      <div class="cms-form-grid">
+        <div class="cms-field full"><label>Badge Pill Atas</label><input type="text" id="trTag" value="${escapeHtml(sec.section_tag)}"></div>
+        <div class="cms-field full"><label>Heading Utama</label><input type="text" id="trHeading" value="${escapeHtml(sec.heading)}"></div>
+        <div class="cms-field full"><label>Deskripsi</label><textarea id="trDesc">${escapeHtml(sec.description)}</textarea></div>
+      </div>
+      <div style="margin-top:16px;">${benHtml}</div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button type="submit" class="cms-btn cms-btn-primary">Simpan Free Trial</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById('trialForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const updatedBenefits = [0, 1, 2].map((idx) => ({
+      icon: document.querySelector(`[data-tb-icon="${idx}"]`).value.trim(),
+      icon_class: (benefits[idx] && benefits[idx].icon_class) || 'icon-blue',
+      title: document.querySelector(`[data-tb-title="${idx}"]`).value.trim(),
+      description: document.querySelector(`[data-tb-desc="${idx}"]`).value.trim()
+    }));
+    await savePageSection('trial', {
+      section_tag: document.getElementById('trTag').value.trim(),
+      heading: document.getElementById('trHeading').value.trim(),
+      description: document.getElementById('trDesc').value.trim(),
+      extra_json: { benefits: updatedBenefits }
+    });
+  });
+}
+
+async function renderThemeSection() {
+  const sec = await fetchPageSection('theme');
+  const t = sec.extra_json || {};
+
+  cmsContentArea.innerHTML = `
+    <form class="cms-card" id="themeForm">
+      <div class="cms-card-header">
+        <h2>Tampilan, Warna &amp; Logo Website</h2>
+        <button type="button" id="resetThemeBtn" class="cms-btn cms-btn-secondary cms-btn-sm">Reset Default</button>
+      </div>
+      <div class="cms-form-grid">
+        <div class="cms-field">
+          <label>Warna Utama (--primary)</label>
+          <input type="color" id="thPrimary" value="${escapeHtml(t.primary_color || '#0056FF')}" style="height:44px;padding:4px;">
+        </div>
+        <div class="cms-field">
+          <label>Warna Aksen Oranye (--accent-orange)</label>
+          <input type="color" id="thOrange" value="${escapeHtml(t.accent_orange || '#FF6B00')}" style="height:44px;padding:4px;">
+        </div>
+        <div class="cms-field">
+          <label>Warna Aksen Kuning (--accent-yellow)</label>
+          <input type="color" id="thYellow" value="${escapeHtml(t.accent_yellow || '#FFB800')}" style="height:44px;padding:4px;">
+        </div>
+        <div class="cms-field">
+          <label>Warna Navy Gelap (--navy-deep)</label>
+          <input type="color" id="thNavy" value="${escapeHtml(t.navy_deep || '#102D59')}" style="height:44px;padding:4px;">
+        </div>
+        ${renderMediaUploaderHtml('thLogo', t.logo_url || '/assets/images/logo-coding-first.png', 'Logo Website (Navbar & Footer)')}
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+        <button type="submit" class="cms-btn cms-btn-primary">Simpan Tampilan</button>
+      </div>
+    </form>
+  `;
+
+  bindMediaUploader('thLogo');
+
+  document.getElementById('resetThemeBtn').addEventListener('click', () => {
+    document.getElementById('thPrimary').value = '#0056FF';
+    document.getElementById('thOrange').value = '#FF6B00';
+    document.getElementById('thYellow').value = '#FFB800';
+    document.getElementById('thNavy').value = '#102D59';
+    document.getElementById('thLogo_url').value = '/assets/images/logo-coding-first.png';
+    document.getElementById('thLogo_preview').src = '/assets/images/logo-coding-first.png';
+  });
+
+  document.getElementById('themeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await savePageSection('theme', {
+      section_tag: 'Tampilan & Warna Website',
+      heading: 'Tema Visual Coding First Purwokerto',
+      description: 'Atur warna utama, warna aksen, dan logo website secara dinamis.',
+      extra_json: {
+        primary_color: document.getElementById('thPrimary').value,
+        accent_orange: document.getElementById('thOrange').value,
+        accent_yellow: document.getElementById('thYellow').value,
+        navy_deep: document.getElementById('thNavy').value,
+        logo_url: document.getElementById('thLogo_url').value.trim() || '/assets/images/logo-coding-first.png'
+      }
+    });
+  });
+}
+
+/* ============================================================================
  * NAVIGATION & INITIALIZATION
  * ========================================================================== */
 const RENDERERS = {
@@ -1759,10 +2091,15 @@ const RENDERERS = {
   pricing: renderPricingSection,
   about: renderAboutSection,
   vision: renderVisionValuesSection,
+  pendekatan: renderPendekatanSection,
   services: renderServicesSection,
+  keunggulan: renderKeunggulanSection,
   gallery: renderGallerySection,
+  kemitraan: renderKemitraanSection,
+  trial: renderTrialSection,
   contact: renderContactSection,
   footer: renderFooterSection,
+  theme: renderThemeSection,
   settings: renderSettingsSection
 };
 

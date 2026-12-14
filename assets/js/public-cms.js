@@ -781,6 +781,151 @@ function renderFooter(footer, contact) {
   }
 }
 
+function renderPageSections(sections, waNumber) {
+  if (!Array.isArray(sections) || sections.length === 0) return;
+  const byId = Object.fromEntries(sections.map((s) => [s.id, s]));
+
+  // 1. Theme & Logo
+  const theme = byId.theme?.extra_json;
+  if (theme) {
+    const root = document.documentElement.style;
+    if (theme.primary_color) root.setProperty('--primary', theme.primary_color);
+    if (theme.accent_orange) root.setProperty('--accent-orange', theme.accent_orange);
+    if (theme.accent_yellow) root.setProperty('--accent-yellow', theme.accent_yellow);
+    if (theme.navy_deep) root.setProperty('--navy-deep', theme.navy_deep);
+    if (theme.logo_url) {
+      const logoSrc = normalizeAssetSrc(theme.logo_url, '/assets/images/logo-coding-first.png');
+      document.querySelectorAll('.navbar-brand-logo, .footer-logo-img').forEach((img) => {
+        img.setAttribute('src', logoSrc);
+      });
+    }
+  }
+
+  // 2. Pendekatan
+  const pendekatan = byId.pendekatan;
+  if (pendekatan) {
+    const sec = document.getElementById('pendekatan');
+    if (sec) {
+      setText(sec.querySelector('.section-tag'), cleanSectionTag(pendekatan.section_tag));
+      setText(sec.querySelector('.section-heading'), pendekatan.heading);
+      setText(sec.querySelector('.section-desc'), pendekatan.description);
+      const extra = pendekatan.extra_json || {};
+      setText(sec.querySelector('.workflow-title'), extra.workflow_title);
+      const stepsWrap = sec.querySelector('.workflow-steps-container');
+      if (stepsWrap && Array.isArray(extra.steps) && extra.steps.length) {
+        const colorMap = { blue: 'bg-blue-soft text-blue', orange: 'bg-orange-soft text-orange', emerald: 'bg-emerald-soft text-green', amber: 'bg-amber-soft text-amber' };
+        stepsWrap.innerHTML = extra.steps
+          .map((s, idx) => `
+            <div class="w-step-card">
+              <div class="w-step-number ${colorMap[s.color] || 'bg-blue-soft text-blue'}">${escapeHtml(s.number || `0${idx + 1}`)}</div>
+              <h4>${escapeHtml(s.title)}</h4>
+              <p class="w-step-sub">${escapeHtml(s.subtitle)}</p>
+              <p class="w-step-desc">${escapeHtml(s.description)}</p>
+            </div>
+            ${idx < extra.steps.length - 1 ? '<div class="w-step-arrow">&rarr;</div>' : ''}`)
+          .join('');
+      }
+    }
+  }
+
+  // 3. Keunggulan
+  const keunggulan = byId.keunggulan;
+  if (keunggulan) {
+    const sec = document.getElementById('keunggulan');
+    if (sec) {
+      setText(sec.querySelector('.section-tag'), cleanSectionTag(keunggulan.section_tag));
+      setText(sec.querySelector('.section-heading'), keunggulan.heading);
+      setText(sec.querySelector('.section-desc'), keunggulan.description);
+      const extra = keunggulan.extra_json || {};
+      setText(sec.querySelector('.why-strengths-box .sub-head'), extra.strengths_heading);
+      const list = sec.querySelector('.strengths-list');
+      if (list && Array.isArray(extra.strengths) && extra.strengths.length) {
+        list.innerHTML = extra.strengths
+          .map((st, idx) => `
+            <div class="strength-item">
+              <div class="st-num">${idx + 1}</div>
+              <div>
+                <strong>${escapeHtml(st.title)}</strong>
+                <p>${escapeHtml(st.description)}</p>
+              </div>
+            </div>`)
+          .join('');
+      }
+    }
+  }
+
+  // 4. Kemitraan
+  const kemitraan = byId.kemitraan;
+  if (kemitraan) {
+    const sec = document.getElementById('kemitraan');
+    if (sec) {
+      setText(sec.querySelector('.section-tag'), cleanSectionTag(kemitraan.section_tag));
+      setText(sec.querySelector('.section-heading'), kemitraan.heading);
+      setText(sec.querySelector('.section-desc'), kemitraan.description);
+      const extra = kemitraan.extra_json || {};
+      const catGrid = sec.querySelector('.partner-categories-grid');
+      if (catGrid && Array.isArray(extra.categories) && extra.categories.length) {
+        catGrid.innerHTML = extra.categories
+          .map((c) => `
+            <div class="partner-type-card">
+              <span class="pt-icon">${escapeHtml(c.icon || '🤝')}</span>
+              <h4>${escapeHtml(c.title)}</h4>
+              <p>${escapeHtml(c.description)}</p>
+            </div>`)
+          .join('');
+      }
+      setText(sec.querySelector('.pw-title'), extra.workflow_title);
+      const pwGrid = sec.querySelector('.pw-steps-grid');
+      if (pwGrid && Array.isArray(extra.steps) && extra.steps.length) {
+        pwGrid.innerHTML = extra.steps
+          .map((s) => `
+            <div class="pw-step">
+              <span class="pw-badge">${escapeHtml(s.badge)}</span>
+              <h4>${escapeHtml(s.title)}</h4>
+              <p>${escapeHtml(s.description)}</p>
+            </div>`)
+          .join('');
+      }
+      const ctaBtn = sec.querySelector('.partnership-cta-wrapper a');
+      if (ctaBtn) {
+        if (extra.cta_label) ctaBtn.textContent = extra.cta_label;
+        const phone = (waNumber || '6287769678988').replace(/\D/g, '');
+        if (extra.cta_message) {
+          ctaBtn.setAttribute('href', `https://wa.me/${phone}?text=${encodeURIComponent(extra.cta_message)}`);
+        }
+      }
+    }
+  }
+
+  // 5. Free Trial
+  const trial = byId.trial;
+  if (trial) {
+    const sec = document.getElementById('trial');
+    if (sec) {
+      const panel = sec.querySelector('.trial-info-panel');
+      if (panel) {
+        setText(panel.querySelector('.badge-pill-light'), trial.section_tag);
+        setText(panel.querySelector('h2'), trial.heading);
+        setText(panel.querySelector(':scope > p'), trial.description);
+        const extra = trial.extra_json || {};
+        const benWrap = panel.querySelector('.trial-benefits');
+        if (benWrap && Array.isArray(extra.benefits) && extra.benefits.length) {
+          benWrap.innerHTML = extra.benefits
+            .map((b) => `
+              <div class="t-benefit">
+                <div class="tb-icon ${escapeHtml(b.icon_class || 'icon-blue')}">${escapeHtml(b.icon || '🎯')}</div>
+                <div>
+                  <strong>${escapeHtml(b.title)}</strong>
+                  <p>${escapeHtml(b.description)}</p>
+                </div>
+              </div>`)
+            .join('');
+        }
+      }
+    }
+  }
+}
+
 async function hydratePublicWebsite() {
   try {
     const supabase = await getSupabaseClient();
@@ -797,7 +942,8 @@ async function hydratePublicWebsite() {
       servicesRes,
       galleryRes,
       contactRes,
-      footerRes
+      footerRes,
+      pageSectionsRes
     ] = await Promise.allSettled([
       supabase.from('site_settings').select('*').eq('id', 'default').maybeSingle(),
       supabase.from('navigation_items').select('*').eq('is_active', true).order('display_order', { ascending: true }),
@@ -809,7 +955,8 @@ async function hydratePublicWebsite() {
       supabase.from('services').select('*').eq('is_active', true).order('display_order', { ascending: true }),
       supabase.from('gallery').select('*').eq('is_active', true).order('display_order', { ascending: true }),
       supabase.from('contact_information').select('*').eq('id', 'default').maybeSingle(),
-      supabase.from('footer_content').select('*').eq('id', 'default').maybeSingle()
+      supabase.from('footer_content').select('*').eq('id', 'default').maybeSingle(),
+      supabase.from('page_sections').select('*')
     ]);
 
     const val = (r) => (r.status === 'fulfilled' && !r.value.error ? r.value.data : null);
@@ -825,6 +972,7 @@ async function hydratePublicWebsite() {
     const gallery = val(galleryRes);
     const contact = val(contactRes);
     const footer = val(footerRes);
+    const pageSections = val(pageSectionsRes);
 
     renderSiteSettings(settings);
     renderNavbar(navItems);
@@ -836,6 +984,7 @@ async function hydratePublicWebsite() {
     renderGallery(gallery);
     renderContact(contact);
     renderFooter(footer, contact);
+    renderPageSections(pageSections, contact?.whatsapp_number);
 
     if (typeof window.refreshPublicInteractions === 'function') {
       window.refreshPublicInteractions();

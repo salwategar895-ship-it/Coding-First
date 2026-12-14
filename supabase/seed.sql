@@ -67,7 +67,7 @@ INSERT INTO public.hero_content (
   '— Coding First Purwokerto',
   '[
     {"icon":"💻","bg_class":"bg-blue-soft","title":"Technology","subtitle":"Ramah Anak & Kontekstual"},
-    {"icon":"🗣️","bg_class":"bg-orange-soft","title":"Language","subtitle":"Inggris, Jepang, Calistung"},
+    {"icon":"🗣️","bg_class":"bg-orange-soft","title":"Language","subtitle":"Inggris & Calistung"},
     {"icon":"🎨","bg_class":"bg-emerald-soft","title":"Creativity","subtitle":"Karya, Robot & Desain"},
     {"icon":"🚀","bg_class":"bg-amber-soft","title":"Future Skills","subtitle":"Logika & Problem Solving"}
   ]'::jsonb
@@ -82,7 +82,7 @@ INSERT INTO public.about_content (
   'default',
   'Profil Singkat',
   'Tentang Coding First Purwokerto',
-  'Lembaga pendidikan yang mengembangkan keterampilan anak melalui coding, robotik, kreativitas digital, Bahasa Inggris, Bahasa Jepang, Calistung, dan keterampilan produktivitas digital.',
+  'Lembaga pendidikan yang mengembangkan keterampilan anak melalui coding, robotik, kreativitas digital, Bahasa Inggris, Calistung, dan keterampilan produktivitas digital.',
   'Format Pembelajaran Fleksibel:',
   '[
     "📅 Kelas Rutin Mingguan",
@@ -100,7 +100,7 @@ INSERT INTO public.about_content (
     {
       "icon":"🗣️","bg_class":"bg-orange-soft","num":"Pilar 02","title":"Language",
       "description":"Membuka wawasan global dan keterampilan komunikasi aktif melalui penguasaan bahasa sejak dini dengan metode yang ceria.",
-      "features":["Bahasa Inggris Komunikatif (Storytelling & Role-play)","Bahasa & Budaya Jepang untuk Pemula","Calistung (Membaca, Menulis, Berhitung Motorik)"]
+      "features":["Bahasa Inggris Komunikatif (Storytelling & Role-play)","Calistung (Membaca, Menulis, Berhitung Motorik)"]
     },
     {
       "icon":"🎨","bg_class":"bg-emerald-soft","num":"Pilar 03","title":"Creativity",

@@ -953,7 +953,7 @@ a {
 .hero-mascot-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
   margin-bottom: 14px;
   flex-wrap: wrap;
@@ -962,7 +962,6 @@ a {
 /* Balon Sapaan Fico Maskot - Stable, Sharp & Clean */
 .fico-speech-bubble {
   position: relative;
-  margin-left: auto;
   background-color: #FFFFFF;
   border: 2px solid var(--primary);
   border-radius: var(--radius-lg);

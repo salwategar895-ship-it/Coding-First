@@ -554,6 +554,40 @@ CREATE POLICY "Admins can delete cms-media"
   TO authenticated
   USING (bucket_id = 'cms-media' AND public.is_admin());
 
+-- ----------------------------------------------------------------------------
+-- 12. Data API Privileges (ensure anon & authenticated can access via PostgREST)
+-- ----------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+
+GRANT SELECT ON TABLE
+  public.site_settings,
+  public.navigation_items,
+  public.hero_content,
+  public.about_content,
+  public.vision_mission_content,
+  public.core_values,
+  public.programs,
+  public.services,
+  public.gallery,
+  public.contact_information,
+  public.footer_content
+TO anon;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+  public.admin_users,
+  public.site_settings,
+  public.navigation_items,
+  public.hero_content,
+  public.about_content,
+  public.vision_mission_content,
+  public.core_values,
+  public.programs,
+  public.services,
+  public.gallery,
+  public.contact_information,
+  public.footer_content
+TO authenticated;
+
 -- ============================================================================
 -- BOOTSTRAP YOUR FIRST ADMIN USER:
 -- 1. Create a user in Supabase Dashboard -> Authentication -> Users -> Add User

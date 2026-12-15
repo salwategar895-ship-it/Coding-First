@@ -3581,15 +3581,13 @@ a {
   }
 
   .fico-speech-bubble {
-    top: -18px;
-    right: 50%;
-    transform: translateX(50%);
-    animation: none;
-    white-space: nowrap;
+    margin: 0 auto;
+    white-space: normal;
   }
 
   .fico-speech-bubble::after {
     left: 50%;
+    right: auto;
     transform: translateX(-50%) rotate(45deg);
   }
 }
@@ -3683,14 +3681,31 @@ a {
 }
 
 @media (max-width: 768px) {
+  .announcement-bar {
+    padding: 8px 0;
+    font-size: 12px;
+  }
+
+  .announcement-content {
+    gap: 6px 10px;
+  }
+
+  .hero-section {
+    padding: 36px 0 56px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .fico-stage-inner,
   .hero-mascot-img {
-    height: 380px;
+    height: 360px;
   }
 
   .fico-speech-bubble {
-    top: -18px;
     padding: 8px 14px;
-    max-width: 90%;
+    max-width: 100%;
   }
 
   .fico-speech-bubble strong {
@@ -3809,20 +3824,21 @@ a {
 }
 
 @media (max-width: 480px) {
+  .fico-stage-inner,
   .hero-mascot-img {
-    height: 320px;
+    height: 300px;
   }
 
   .fico-speech-bubble {
-    position: static;
-    transform: none;
-    margin: 0 auto 14px;
+    margin: 0 auto;
     justify-content: center;
     max-width: 100%;
   }
 
   .fico-speech-bubble::after {
-    display: none;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) rotate(45deg);
   }
 
   .hero-title {

@@ -4325,10 +4325,11 @@ a {
   margin-top: 48px;
   background: linear-gradient(135deg, #0056FF 0%, #102D59 100%);
   border-radius: var(--radius-2xl);
-  padding: 28px 36px;
+  padding: 28px 32px;
   color: #FFFFFF;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1.32fr 1fr 1fr;
+  align-items: center;
   gap: 24px;
   box-shadow: 0 12px 36px rgba(0, 86, 255, 0.20);
 }
@@ -4336,7 +4337,71 @@ a {
 .doc-trust-item {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
+}
+
+.doc-trust-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-ratio-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.doc-ratio-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+.doc-trust-item .doc-ratio-label {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.doc-trust-item .doc-ratio-label small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #DBEAFE;
+}
+
+.doc-trust-item .doc-ratio-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.doc-trust-item .doc-trust-subtext {
+  display: block;
+  font-size: 12px;
+  color: #BFDBFE;
+  line-height: 1.35;
 }
 
 .doc-trust-icon {
@@ -4489,6 +4554,8 @@ a {
 
   .doc-trust-bar {
     grid-template-columns: repeat(2, 1fr);
+    padding: 24px 28px;
+    gap: 20px;
   }
 }
 
@@ -4500,6 +4567,11 @@ a {
   .doc-trust-bar {
     grid-template-columns: 1fr;
     padding: 20px;
+    gap: 18px;
+  }
+
+  .doc-trust-item {
+    align-items: flex-start;
   }
 }
 

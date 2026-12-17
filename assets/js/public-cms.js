@@ -687,6 +687,13 @@ function renderContact(contact) {
         setText(a, contact.instagram_handle);
       }
     }
+    if (items[4]) {
+      const a = items[4].querySelector('a');
+      if (a) {
+        a.setAttribute('href', sanitizeUrl(contact.tiktok_url, 'https://www.tiktok.com/@codingfirst.id'));
+        setText(a, contact.tiktok_handle || '@codingfirst.id');
+      }
+    }
 
     setText(sec.querySelector('.direct-wa-card h4'), contact.direct_wa_title);
     setText(sec.querySelector('.direct-wa-card p'), contact.direct_wa_desc);
@@ -755,17 +762,27 @@ function renderFooter(footer, contact) {
 
   if (contact) {
     const waNum = formatWaNumber(contact.whatsapp_number) || '6287769678988';
-    const socialLinks = footerEl.querySelectorAll('.social-links a');
-    if (socialLinks[0]) {
-      socialLinks[0].setAttribute('href', sanitizeUrl(contact.instagram_url, 'https://instagram.com/coding.first'));
-      setText(socialLinks[0], `📷 ${contact.instagram_handle}`);
+    const tiktokHandle = contact.tiktok_handle || '@codingfirst.id';
+    const tiktokUrl = sanitizeUrl(contact.tiktok_url, 'https://www.tiktok.com/@codingfirst.id');
+
+    const igLink = footerEl.querySelector('.social-links a[href*="instagram.com"]');
+    if (igLink) {
+      igLink.setAttribute('href', sanitizeUrl(contact.instagram_url, 'https://instagram.com/coding.first'));
+      setText(igLink, `📷 ${contact.instagram_handle}`);
     }
-    if (socialLinks[1]) {
-      socialLinks[1].setAttribute('href', `https://wa.me/${waNum}`);
-      setText(socialLinks[1], `💬 ${contact.whatsapp_display}`);
+    const tiktokLink = footerEl.querySelector('.social-links a[href*="tiktok.com"]');
+    if (tiktokLink) {
+      tiktokLink.setAttribute('href', tiktokUrl);
+      setText(tiktokLink, `🎵 ${tiktokHandle}`);
     }
-    if (socialLinks[2]) {
-      socialLinks[2].setAttribute('href', `mailto:${contact.email}`);
+    const waLink = footerEl.querySelector('.social-links a[href*="wa.me"]');
+    if (waLink) {
+      waLink.setAttribute('href', `https://wa.me/${waNum}`);
+      setText(waLink, `💬 ${contact.whatsapp_display}`);
+    }
+    const mailLink = footerEl.querySelector('.social-links a[href^="mailto:"]');
+    if (mailLink) {
+      mailLink.setAttribute('href', `mailto:${contact.email}`);
     }
 
     const contactInfo = footerEl.querySelector('.footer-contact-info');
@@ -775,7 +792,8 @@ function renderFooter(footer, contact) {
         ${escapeHtml(contact.address)}<br><br>
         <strong>WhatsApp Hotline:</strong> ${escapeHtml(contact.whatsapp_display)}<br>
         <strong>Email:</strong> ${escapeHtml(contact.email)}<br>
-        <strong>Instagram:</strong> ${escapeHtml(contact.instagram_handle)}
+        <strong>Instagram:</strong> ${escapeHtml(contact.instagram_handle)}<br>
+        <strong>TikTok:</strong> ${escapeHtml(tiktokHandle)}
       `;
     }
   }

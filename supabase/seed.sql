@@ -182,7 +182,7 @@ INSERT INTO public.programs (
   '📸 Dokumentasi Kelas Nyata', 'Praktik Langsung di Depan Laptop',
   'Praktik Langsung Coding & Scratch Game Development',
   '<strong>Aktivitas Nyata:</strong> Siswa mempraktikkan alur logika blok, debugging program, dan merancang game interaktif secara mandiri dengan bimbingan mentor ramah.',
-  'Program Favorit Fico! 💻', 'Mascot Approved',
+  '', 'Fico Approved',
   '"Dari bikin game di Scratch & Minecraft sampai coding Python seru!"',
   'assets/images/mascot/fico-laptop-coding.jpg',
   '3 Level Pembelajaran:',

@@ -402,7 +402,12 @@ function renderPrograms(programs, waNumber) {
         ? `<p class="course-tagline-quote">${escapeHtml(prog.tagline_quote)}</p>`
         : '';
 
-      const endorsementHtml = prog.endorsement_title
+      const rawEndorseTitle = (prog.endorsement_title || '').trim();
+      const endorseTitle = /^Program Favorit Fico!?/i.test(rawEndorseTitle) ? '' : rawEndorseTitle;
+      const rawEndorseChip = (prog.endorsement_chip || '').trim();
+      const endorseChip = /^Mascot Approved$/i.test(rawEndorseChip) ? 'Fico Approved' : rawEndorseChip;
+
+      const endorsementHtml = endorseTitle || endorseChip || prog.endorsement_quote
         ? `
           <div class="fico-card-endorsement">
             <div class="fico-endorse-avatar-wrap">
@@ -414,10 +419,10 @@ function renderPrograms(programs, waNumber) {
                    loading="lazy">
             </div>
             <div class="fico-endorse-text">
-              <div class="fico-endorse-title">
-                <strong>${escapeHtml(prog.endorsement_title)}</strong>
-                ${prog.endorsement_chip ? `<span class="fico-mini-chip">${escapeHtml(prog.endorsement_chip)}</span>` : ''}
-              </div>
+              ${endorseTitle || endorseChip ? `<div class="fico-endorse-title">
+                ${endorseTitle ? `<strong>${escapeHtml(endorseTitle)}</strong>` : ''}
+                ${endorseChip ? `<span class="fico-mini-chip">${escapeHtml(endorseChip)}</span>` : ''}
+              </div>` : ''}
               <p>${escapeHtml(prog.endorsement_quote || '')}</p>
             </div>
           </div>`

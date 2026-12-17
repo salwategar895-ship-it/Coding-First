@@ -445,6 +445,7 @@ function initCodingFirstPublicSite() {
   const btnSubmitEmail = document.getElementById('btnSubmitEmail');
 
   function getTrialData() {
+    const consentEl = document.querySelector('input[name="documentationConsent"]:checked');
     return {
       studentName: document.getElementById('studentName').value.trim(),
       studentAge: document.getElementById('studentAge').value.trim(),
@@ -453,6 +454,7 @@ function initCodingFirstPublicSite() {
       programInterest: document.getElementById('programInterest').value,
       classMode: document.getElementById('classMode').value,
       preferredSchedule: document.getElementById('preferredSchedule').value,
+      documentationConsent: consentEl ? consentEl.value : '',
       notes: document.getElementById('notes').value.trim() || 'Tidak ada catatan khusus'
     };
   }
@@ -499,6 +501,14 @@ function initCodingFirstPublicSite() {
       showValidationError('Mohon pilih salah satu program kursus yang diminati.', 'programInterest');
       return false;
     }
+    if (!data.preferredSchedule) {
+      showValidationError('Mohon pilih hari belajar yang diinginkan (Senin – Sabtu).', 'preferredSchedule');
+      return false;
+    }
+    if (!data.documentationConsent) {
+      showValidationError('Mohon pilih izin dokumentasi Coding First (Izinkan atau Tidak Izinkan).', 'docConsentAllow');
+      return false;
+    }
     if (trialAlertValidation) {
       trialAlertValidation.classList.add('hidden');
     }
@@ -525,7 +535,8 @@ Halo Admin Coding First Purwokerto, saya ingin mendaftarkan putra/putri saya unt
 📱 *No. WhatsApp:* ${data.whatsappNumber}
 🚀 *Program Pilihan:* ${data.programInterest}
 🏫 *Format Kelas:* ${data.classMode}
-⏰ *Pilihan Waktu:* ${data.preferredSchedule}
+📅 *Pilihan Hari Belajar:* ${data.preferredSchedule}
+📸 *Izin Dokumentasi:* ${data.documentationConsent}
 📝 *Catatan Tambahan:* ${data.notes}
 
 Mohon konfirmasi jadwal dan ketersediaan slot kelas terdekat. Terima kasih!`;
@@ -567,7 +578,8 @@ Saya bermaksud mendaftarkan putra/putri saya untuk sesi Free Trial:
 - No. WhatsApp: ${data.whatsappNumber}
 - Program Pilihan: ${data.programInterest}
 - Format Kelas: ${data.classMode}
-- Pilihan Waktu: ${data.preferredSchedule}
+- Pilihan Hari Belajar: ${data.preferredSchedule}
+- Izin Dokumentasi: ${data.documentationConsent}
 - Catatan Khusus: ${data.notes}
 
 Mohon konfirmasi jadwal kelas terdekat.
